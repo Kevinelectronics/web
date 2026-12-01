@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Laura Pérez Velasco · Psicóloga en Santa Cruz de Tenerife</title>
+<meta name="description" content="Psicóloga en Santa Cruz de Tenerife. Terapia individual, EMDR y Breathwork, presencial y online. Reserva tu sesión.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=DM+Sans:opsz,wght@9..40,400..600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF7F3; --sand:#F4EAE3; --blush:#F7E1E6; --rose:#C23F68; --rose-deep:#9E2E52;
+  --plum:#3B1F2C; --ink:#4A3640; --muted:#86717B; --line:#EADCD4; --white:#fff;
+  --serif:"Fraunces",Georgia,serif; --sans:"DM Sans",system-ui,sans-serif;
+  --r:20px; --wrap:1160px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);color:var(--plum);font-weight:400;line-height:1.1;letter-spacing:-.01em}
+h1 em,h2 em{font-style:italic;color:var(--rose)}
+h2{font-size:clamp(34px,4.4vw,52px)}
+h3{font-size:24px}
+.eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--rose);font-weight:600}
+section{padding:110px 0}
+.lead{font-size:19px;color:var(--ink);max-width:560px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid var(--plum);transition:.25s;cursor:pointer;font-family:var(--sans)}
+.btn-primary{background:var(--plum);color:var(--cream)}
+.btn-primary:hover{background:var(--rose);border-color:var(--rose)}
+.btn-ghost{background:transparent;color:var(--plum)}
+.btn-ghost:hover{background:var(--plum);color:var(--cream)}
+/* placeholders de la demo */
+.ph{background:linear-gradient(transparent 62%,#FBE3A8 62%);border-radius:2px}
+.demo-bar{background:var(--plum);color:#F6E8EC;font-size:13.5px;text-align:center;padding:9px 16px}
+.demo-bar .ph{color:var(--plum);padding:0 4px;background:#FBE3A8}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(251,247,243,.86);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:.3s}
+header.scrolled{border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{text-decoration:none;line-height:1.15}
+.logo b{display:block;font-family:var(--serif);font-weight:500;font-size:22px;color:var(--plum)}
+.logo span{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.nav ul{display:flex;gap:34px;list-style:none;align-items:center}
+.nav ul a{text-decoration:none;font-size:15px;color:var(--ink)}
+.nav ul a:hover{color:var(--rose)}
+.nav .btn{padding:11px 22px;font-size:15px}
+.nav ul a.btn-primary,.nav ul a.btn-primary:hover{color:var(--cream)}
+.menu-btn{display:none;background:none;border:0;cursor:pointer;width:40px;height:40px}
+.menu-btn i{display:block;height:1.5px;background:var(--plum);margin:7px 8px}
+
+/* hero */
+.hero{padding:70px 0 100px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:center}
+.hero h1{font-size:clamp(46px,6.6vw,88px);margin:22px 0 26px}
+.hero .lead{margin-bottom:38px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero-note{margin-top:28px;font-size:14.5px;color:var(--muted);display:flex;gap:10px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:#5BAE7E;box-shadow:0 0 0 4px #5bae7e26}
+.hero-img{position:relative}
+.hero-img img{border-radius:220px 220px var(--r) var(--r);aspect-ratio:4/5;object-fit:cover;width:100%}
+.hero-badge{position:absolute;left:-34px;bottom:46px;background:var(--white);border-radius:16px;padding:16px 20px;box-shadow:0 18px 40px -18px #3b1f2c40;font-size:14px;max-width:230px}
+.hero-badge strong{display:block;font-family:var(--serif);font-size:20px;font-weight:500;color:var(--plum)}
+
+/* strip */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;overflow:hidden}
+.strip-row{display:flex;gap:56px;justify-content:center;flex-wrap:wrap;font-family:var(--serif);font-style:italic;font-size:24px;color:var(--plum)}
+.strip-row span::before{content:"✦";font-style:normal;color:var(--rose);font-size:13px;margin-right:14px;vertical-align:middle}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;align-items:center}
+.about-img img{border-radius:var(--r);aspect-ratio:4/5;object-fit:cover;object-position:top;width:100%}
+.about h2{margin:16px 0 26px}
+.about p{margin-bottom:18px;max-width:580px}
+.creds{list-style:none;margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:14px 26px}
+.creds li{padding-left:28px;position:relative;font-size:15.5px}
+.creds li::before{content:"";position:absolute;left:0;top:9px;width:14px;height:1.5px;background:var(--rose)}
+
+/* help */
+.help{background:var(--sand)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:56px}
+.sec-head h2{max-width:620px;margin-top:14px}
+.sec-head p{max-width:380px;color:var(--muted)}
+.help-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.help-item{background:var(--cream);padding:38px 34px}
+.help-item .n{font-family:var(--serif);font-style:italic;color:var(--rose);font-size:17px}
+.help-item h3{margin:14px 0 10px;font-size:23px}
+.help-item p{font-size:15.5px;color:var(--muted)}
+
+/* approaches */
+.appr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+@media (max-width:1180px){.appr-grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--white);border-radius:var(--r);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.card img{aspect-ratio:4/3.4;object-fit:cover;width:100%;filter:grayscale(1) contrast(1.02)}
+.card:hover img{filter:none}
+.card img{transition:filter .6s}
+.card-body{padding:30px 30px 34px}
+.card-body h3{margin-bottom:12px}
+.card-body p{font-size:15.5px;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--rose);margin-bottom:12px;font-weight:600}
+
+/* talks */
+.talks{background:var(--plum);color:#EEDDE3}
+.talks h2{color:var(--cream)}
+.talks h2 em{color:#F2A9BE}
+.talks .eyebrow{color:#F2A9BE}
+.talks-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:70px;align-items:center}
+.talks p{color:#D8C3CB;max-width:460px;margin:22px 0 32px}
+.videos{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.vid{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:9/15.5}
+.vid video{width:100%;height:100%;object-fit:cover}
+.vid figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(transparent,#000c);font-size:14px;color:#fff;pointer-events:none}
+.vid .play{position:absolute;inset:0;display:grid;place-items:center;background:none;border:0;cursor:pointer}
+.vid .play span{width:66px;height:66px;border-radius:50%;background:#fffffff0;display:grid;place-items:center;transition:.25s}
+.vid .play:hover span{transform:scale(1.08)}
+.vid.playing .play{display:none}
+.vid.playing figcaption{opacity:0}
+.btn-light{border-color:#F6E8EC;color:var(--cream);background:transparent}
+.btn-light:hover{background:var(--cream);color:var(--plum)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:50px;margin-top:20px}
+.step{border-top:1px solid var(--plum);padding-top:26px}
+.step .n{font-family:var(--serif);font-size:54px;color:var(--rose);font-weight:300;line-height:1}
+.step h3{margin:18px 0 10px}
+.step p{color:var(--muted);font-size:15.5px}
+
+/* pricing + booking */
+.book{background:var(--blush)}
+.book-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.prices{display:flex;flex-direction:column;gap:14px;margin-top:34px}
+.price{display:flex;justify-content:space-between;align-items:center;background:var(--cream);border-radius:16px;padding:22px 26px;gap:20px}
+.price h3{font-size:21px}
+.price small{color:var(--muted);font-size:14px}
+.price .amt{font-family:var(--serif);font-size:30px;color:var(--plum);white-space:nowrap}
+.book-note{font-size:14px;color:var(--muted);margin-top:18px}
+.widget{background:var(--white);border-radius:24px;padding:34px;box-shadow:0 30px 60px -30px #3b1f2c4d}
+.widget h3{font-size:26px;margin-bottom:6px}
+.widget .sub{font-size:14.5px;color:var(--muted);margin-bottom:24px}
+.w-label{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:22px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--cream);border-radius:12px;padding:10px 14px;font:inherit;font-size:14.5px;color:var(--ink);cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--rose)}
+.chip[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:var(--cream)}
+.chip.day{display:flex;flex-direction:column;align-items:center;min-width:62px;line-height:1.25}
+.chip.day b{font-size:19px;font-family:var(--serif);font-weight:500}
+.chip.day small{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;opacity:.75}
+.chip:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.summary{margin-top:26px;border-top:1px dashed var(--line);padding-top:20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.summary p{font-size:14.5px;color:var(--muted)}
+.summary strong{color:var(--plum);font-size:16px;display:block}
+.secure{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-top:16px}
+
+/* faq */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
+details{border-bottom:1px solid var(--line);padding:24px 0}
+details:first-child{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-family:var(--serif);font-size:22px;color:var(--plum)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--sans);font-weight:300;font-size:28px;line-height:1;color:var(--rose);transition:.3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:14px;color:var(--muted);max-width:620px}
+
+/* contact */
+.contact{background:var(--sand)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:stretch}
+.contact-list{list-style:none;margin:34px 0 36px;display:flex;flex-direction:column;gap:20px}
+.contact-list li{display:flex;gap:16px;align-items:flex-start}
+.contact-list .ic{width:44px;height:44px;flex:none;border-radius:50%;background:var(--cream);display:grid;place-items:center;color:var(--rose)}
+.contact-list small{display:block;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.contact-list a{text-decoration:none}
+.map{border-radius:var(--r);overflow:hidden;min-height:380px;border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;min-height:380px;border:0;filter:saturate(.6) sepia(.08)}
+
+footer{padding:44px 0;font-size:14px;color:var(--muted)}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.foot nav{display:flex;gap:22px}
+.foot a{text-decoration:none}
+
+/* whatsapp flotante */
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:90;display:flex;align-items:center;gap:10px;background:#25D366;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:13px 20px 13px 15px;border-radius:999px;box-shadow:0 12px 30px -10px #0b5a2a80;transition:transform .25s}
+.wa-float:hover{transform:translateY(-3px)}
+@media (max-width:760px){.wa-float{right:16px;bottom:16px;padding:14px}.wa-float span{display:none}}
+
+/* modal */
+.modal{position:fixed;inset:0;background:#3b1f2c80;display:none;place-items:center;z-index:100;padding:20px}
+.modal.open{display:grid}
+.modal-box{background:var(--cream);border-radius:24px;max-width:440px;padding:38px;text-align:center}
+.modal-box h3{margin:16px 0 12px}
+.modal-box p{color:var(--muted);font-size:15.5px;margin-bottom:24px}
+.stripe-mark{display:inline-flex;gap:8px;align-items:center;background:#635BFF;color:#fff;border-radius:8px;padding:6px 12px;font-weight:600;font-size:13px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* responsive */
+@media (max-width:960px){
+  section{padding:80px 0}
+  .hero-grid,.about-grid,.talks-grid,.book-grid,.faq-grid,.contact-grid{grid-template-columns:1fr;gap:48px}
+  .hero{padding:36px 0 70px}
+  .hero-img{max-width:460px}
+  .hero-badge{left:16px}
+  .help-grid,.appr-grid,.steps{grid-template-columns:1fr 1fr}
+  .sec-head{flex-direction:column;align-items:start}
+  .about-img{max-width:440px}
+}
+@media (max-width:760px){
+  .nav ul{display:none;position:absolute;top:76px;left:0;right:0;background:var(--cream);flex-direction:column;padding:24px;gap:20px;border-bottom:1px solid var(--line)}
+  .nav ul.open{display:flex}
+  .menu-btn{display:block}
+  .help-grid,.appr-grid,.steps,.creds{grid-template-columns:1fr}
+  .strip-row{gap:14px 30px;font-size:19px}
+  .widget{padding:24px 20px}
+  .price{padding:18px 20px}
+  .price .amt{font-size:25px}
+  .videos{gap:12px}
+  .wrap{padding:0 16px}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">Versión demo · Lo <span class="ph">resaltado en amarillo</span> son datos de ejemplo, pendientes de confirmar</div>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#top" class="logo"><b>Laura Pérez Velasco</b><span>Psicóloga · EMDR · Breathwork</span></a>
+    <ul id="menu">
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#enfoques">Cómo trabajo</a></li>
+      <li><a href="#talleres">Talleres</a></li>
+      <li><a href="#faq">Preguntas</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+      <li><a href="#reservar" class="btn btn-primary">Reservar cita</a></li>
+    </ul>
+    <button class="menu-btn" aria-label="Abrir menú" onclick="document.getElementById('menu').classList.toggle('open')"><i></i><i></i></button>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="rv">
+      <span class="eyebrow">Psicóloga en Santa Cruz de Tenerife</span>
+      <h1>Abramos de nuevo <em>el corazón.</em></h1>
+      <p class="lead">Te acompaño a vivir en coherencia y a amarte de una manera profunda y auténtica. Una terapia que integra lo que piensas, lo que sientes y lo que guarda tu cuerpo.</p>
+      <div class="hero-ctas">
+        <a href="#reservar" class="btn btn-primary">Reserva tu primera sesión
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="#enfoques" class="btn btn-ghost">Cómo trabajo</a>
+      </div>
+      <p class="hero-note"><span class="dot"></span> Presencial en Santa Cruz y online · Reserva y pago en un minuto</p>
+    </div>
+    <div class="hero-img rv">
+      <img src="/demos/laura-perez-velasco/assets/retrato-sonrisa.jpg" alt="Laura Pérez Velasco, psicóloga, sonriendo">
+      <div class="hero-badge"><strong>Terapia EMDR</strong>y Breathwork para sanar desde la raíz</div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap strip-row">
+    <span>Terapia individual</span><span>EMDR</span><span>Breathwork</span><span>Talleres y charlas</span><span>Online</span>
+  </div>
+</div>
+
+<!-- SOBRE MÍ -->
+<section class="about" id="sobre-mi">
+  <div class="wrap about-grid">
+    <div class="about-img rv"><img src="/demos/laura-perez-velasco/assets/retrato-rosa.jpg" alt="Laura Pérez Velasco en su consulta" loading="lazy"></div>
+    <div class="rv">
+      <span class="eyebrow">Sobre mí</span>
+      <h2>Hola, soy Laura. <em>Te escucho</em> sin prisa.</h2>
+      <p>Acompaño a personas que sienten que viven desconectadas de sí mismas: con ansiedad, con heridas que no terminan de cerrar o con la sensación de estar sobreviviendo en lugar de vivir.</p>
+      <p>En consulta combino la psicoterapia con técnicas de reprogramación como <strong>EMDR</strong>, un abordaje reconocido para trabajar el trauma, y con sesiones de <strong>respiración consciente conectada</strong> (Breathwork). Lo que vivimos no se queda solo en la mente; también se guarda en el cuerpo, y desde ahí también se puede soltar.</p>
+      <p>Mi forma de trabajar es cercana, honesta y a tu ritmo. Aquí no hay nada que tengas que hacer bien.</p>
+      <ul class="creds">
+        <li>Psicóloga colegiada <span class="ph">Nº TF-00000</span></li>
+        <li>Terapeuta EMDR</li>
+        <li>Facilitadora de Breathwork</li>
+        <li><span class="ph">+10 años</span> de experiencia</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EN QUÉ TE AYUDO -->
+<section class="help">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="eyebrow">En qué te puedo ayudar</span><h2>Para cuando sientes que <em>algo tiene que cambiar</em></h2></div>
+      <p>No hace falta tenerlo claro para pedir ayuda. Muchas personas llegan sabiendo solo que así no quieren seguir.</p>
+    </div>
+    <div class="help-grid rv">
+      <div class="help-item"><span class="n">01</span><h3>Ansiedad y estrés</h3><p>Cuando la mente no para, el cuerpo está en alerta y cuesta descansar de verdad.</p></div>
+      <div class="help-item"><span class="n">02</span><h3>Trauma y heridas</h3><p>Experiencias difíciles que siguen doliendo en el presente, aunque hayan pasado años.</p></div>
+      <div class="help-item"><span class="n">03</span><h3>Autoestima y amor propio</h3><p>Aprender a tratarte con el respeto y el cariño que das a los demás.</p></div>
+      <div class="help-item"><span class="n">04</span><h3>Relaciones</h3><p>Dependencia emocional, límites, patrones que se repiten en pareja o familia.</p></div>
+      <div class="help-item"><span class="n">05</span><h3>Duelos y pérdidas</h3><p>Un espacio para atravesar lo que se fue sin tener que hacerlo en soledad.</p></div>
+      <div class="help-item"><span class="n">06</span><h3>Crisis vitales</h3><p>Momentos de cambio en los que no sabes quién eres ni hacia dónde ir.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ENFOQUES -->
+<section id="enfoques">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="eyebrow">Cómo trabajo</span><h2>Mente, emoción y <em>cuerpo</em>, en el mismo proceso</h2></div>
+      <p>Cada proceso es distinto. Elegimos juntas o juntos las herramientas que mejor encajan contigo.</p>
+    </div>
+    <div class="appr-grid">
+      <article class="card rv">
+        <img src="/demos/laura-perez-velasco/assets/retrato-gafas.jpg" alt="Laura en su consulta" loading="lazy" style="object-position:top">
+        <div class="card-body"><span class="tag">Presencial y online</span><h3>Terapia individual</h3><p>Sesiones de escucha y trabajo terapéutico para entender lo que te pasa, poner nombre a lo que sientes y construir nuevas formas de relacionarte contigo.</p></div>
+      </article>
+      <article class="card rv">
+        <img src="/demos/laura-perez-velasco/assets/sesion-emdr-bn.jpg" alt="Sesión de terapia en consulta" loading="lazy">
+        <div class="card-body"><span class="tag">Trauma</span><h3>EMDR</h3><p>Una terapia que ayuda al cerebro a reprocesar recuerdos que se quedaron "atascados", para que dejen de condicionar tu presente con la misma intensidad.</p></div>
+      </article>
+      <article class="card rv">
+        <img src="/demos/laura-perez-velasco/assets/breathwork-bn.jpg" alt="Sesión de Breathwork" loading="lazy">
+        <div class="card-body"><span class="tag">Cuerpo</span><h3>Breathwork</h3><p>Sesiones de respiración consciente conectada para liberar tensión acumulada, conectar con tus emociones y volver a habitar tu cuerpo.</p></div>
+      </article>
+      <article class="card rv">
+        <img src="/demos/laura-perez-velasco/assets/taller-color.jpg" alt="Laura acompañando a una paciente en sesión" loading="lazy">
+        <div class="card-body"><span class="tag">Método propio</span><h3><span class="ph">Diseño Frecuencial</span></h3><p><span class="ph">Un protocolo de trabajo propio que integra la reprogramación emocional, la respiración y el cuerpo. Una forma de acompañar que no encontrarás en otra consulta de España.</span></p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- TALLERES -->
+<section class="talks" id="talleres">
+  <div class="wrap talks-grid">
+    <div class="rv">
+      <span class="eyebrow">Talleres y charlas</span>
+      <h2>Parar para <em>escucharnos</em></h2>
+      <p>Además de la consulta, facilito sesiones grupales de reconexión con el cuerpo, talleres de Breathwork y charlas en eventos. Experiencias para empresas, asociaciones y grupos que quieren cuidarse de otra manera.</p>
+      <a href="#contacto" class="btn btn-light">Organizar un taller</a>
+    </div>
+    <div class="videos rv">
+      <figure class="vid">
+        <video src="/demos/laura-perez-velasco/assets/sesion-reconexion.mp4" poster="/demos/laura-perez-velasco/assets/sesion-reconexion.jpg" playsinline preload="none"></video>
+        <button class="play" aria-label="Reproducir vídeo"><span><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#3B1F2C"/></svg></span></button>
+        <figcaption>Sesión de reconexión con el cuerpo</figcaption>
+      </figure>
+      <figure class="vid">
+        <video src="/demos/laura-perez-velasco/assets/reconectar-entrevista.mp4" poster="/demos/laura-perez-velasco/assets/reconectar-entrevista.jpg" playsinline preload="none"></video>
+        <button class="play" aria-label="Reproducir vídeo"><span><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#3B1F2C"/></svg></span></button>
+        <figcaption>Charla en el evento «reConectar»</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- PASOS -->
+<section>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="eyebrow">Primeros pasos</span><h2>Empezar es <em>más sencillo</em> de lo que parece</h2></div>
+    </div>
+    <div class="steps">
+      <div class="step rv"><div class="n">01</div><h3>Reserva online</h3><p>Eliges el tipo de sesión, el día y la hora que te vienen bien, y confirmas con un pago seguro. Te llega todo por email.</p></div>
+      <div class="step rv"><div class="n">02</div><h3>Primera sesión</h3><p>Nos conocemos. Me cuentas qué te trae y vemos juntas o juntos qué necesitas, sin compromiso de continuar.</p></div>
+      <div class="step rv"><div class="n">03</div><h3>Tu proceso</h3><p>Definimos un camino a tu medida y a tu ritmo, en consulta o por videollamada desde donde estés.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TARIFAS + RESERVA -->
+<section class="book" id="reservar">
+  <div class="wrap book-grid">
+    <div class="rv">
+      <span class="eyebrow">Tarifas y reservas</span>
+      <h2>Reserva tu <em>sesión</em></h2>
+      <div class="prices">
+        <div class="price"><div><h3>Terapia individual</h3><small>50 min · presencial u online</small></div><div class="amt"><span class="ph">60 €</span></div></div>
+        <div class="price"><div><h3>Sesión EMDR</h3><small>75 min · presencial</small></div><div class="amt"><span class="ph">80 €</span></div></div>
+        <div class="price"><div><h3>Breathwork individual</h3><small>90 min · presencial</small></div><div class="amt"><span class="ph">90 €</span></div></div>
+      </div>
+      <p class="book-note">Puedes cambiar o cancelar tu cita gratis hasta <span class="ph">24 horas</span> antes.</p>
+    </div>
+
+    <div class="widget rv" id="widget">
+      <h3>Elige tu cita</h3>
+      <p class="sub">Sin llamadas ni esperas. Confirmación inmediata.</p>
+
+      <div class="w-label">Sesión</div>
+      <div class="chips" data-group="svc">
+        <button class="chip" aria-pressed="true" data-price="60" data-name="Terapia individual">Terapia individual</button>
+        <button class="chip" aria-pressed="false" data-price="80" data-name="Sesión EMDR">EMDR</button>
+        <button class="chip" aria-pressed="false" data-price="90" data-name="Breathwork individual">Breathwork</button>
+      </div>
+
+      <div class="w-label">Modalidad</div>
+      <div class="chips" data-group="mode">
+        <button class="chip" aria-pressed="true" data-name="Presencial">Presencial</button>
+        <button class="chip" aria-pressed="false" data-name="Online">Online</button>
+      </div>
+
+      <div class="w-label">Día</div>
+      <div class="chips" data-group="day" id="days"></div>
+
+      <div class="w-label">Hora</div>
+      <div class="chips" data-group="time" id="times"></div>
+
+      <div class="summary">
+        <p id="sum">Elige día y hora</p>
+        <button class="btn btn-primary" id="pay">Reservar y pagar</button>
+      </div>
+      <div class="secure"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2"/></svg> Pago seguro con tarjeta, Apple Pay o Google Pay</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap faq-grid">
+    <div class="rv">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2>Lo que suele <em>preguntarse</em> antes de empezar</h2>
+    </div>
+    <div class="rv">
+      <details open><summary>¿Las sesiones son presenciales u online?</summary><p>Las dos opciones. Atiendo en consulta en el centro de Santa Cruz de Tenerife y por videollamada, para que puedas hacer terapia desde cualquier lugar.</p></details>
+      <details><summary>¿Qué es EMDR y para qué sirve?</summary><p>EMDR es una terapia que facilita el reprocesamiento de recuerdos traumáticos o perturbadores mediante estimulación bilateral. Está especialmente indicada para trauma, ansiedad, duelos y experiencias que siguen afectando al presente.</p></details>
+      <details><summary>¿Qué es el Breathwork? ¿Es para mí?</summary><p>Es un trabajo guiado con la respiración consciente que ayuda a liberar tensión y emociones guardadas en el cuerpo. Antes de empezar valoramos juntas o juntos si es adecuado para ti.</p></details>
+      <details><summary>¿Cuántas sesiones voy a necesitar?</summary><p>Depende de cada persona y de lo que quieras trabajar. En la primera sesión te doy una orientación honesta sobre el proceso.</p></details>
+      <details><summary>¿Puedo cancelar o cambiar mi cita?</summary><p>Sí. Puedes cambiarla o cancelarla desde el email de confirmación hasta <span class="ph">24 horas</span> antes sin coste.</p></details>
+      <details><summary>¿Lo que cuento es confidencial?</summary><p>Totalmente. Todo lo que se comparte en sesión está protegido por el secreto profesional y la normativa de protección de datos.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contact" id="contacto">
+  <div class="wrap contact-grid">
+    <div class="rv">
+      <span class="eyebrow">Contacto</span>
+      <h2>¿Hablamos?</h2>
+      <ul class="contact-list">
+        <li><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg></span><div><small>Consulta</small>C. Viera y Clavijo, 2<br>38002 Santa Cruz de Tenerife</div></li>
+        <li><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><div><small>WhatsApp</small><a href="https://wa.me/34649728526?text=Hola%20Laura%2C%20me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20tus%20sesiones" target="_blank" rel="noopener">+34 649 72 85 26</a></div></li>
+        <li><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="m3 7 9 6 9-6" stroke="currentColor" stroke-width="1.8"/></svg></span><div><small>Email</small><span class="ph">hola@lauraperezvelasco.com</span></div></li>
+        <li><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><div><small>Instagram</small><a href="https://www.instagram.com/psicologa_lauraperezvelasco/" target="_blank" rel="noopener">@psicologa_lauraperezvelasco</a></div></li>
+      </ul>
+      <div class="hero-ctas">
+        <a href="#reservar" class="btn btn-primary">Reservar cita</a>
+        <a href="https://wa.me/34649728526?text=Hola%20Laura%2C%20me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20tus%20sesiones" target="_blank" rel="noopener" class="btn btn-ghost">Escríbeme por WhatsApp</a>
+      </div>
+    </div>
+    <div class="map rv">
+      <iframe title="Mapa de la consulta" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Calle+Viera+y+Clavijo+2,+38002+Santa+Cruz+de+Tenerife&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Laura Pérez Velasco · Psicóloga</span>
+    <nav><a href="#">Aviso legal</a><a href="#">Privacidad</a><a href="#">Cookies</a></nav>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/34649728526?text=Hola%20Laura%2C%20me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20tus%20sesiones" target="_blank" rel="noopener" aria-label="Escribir a Laura por WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.7 5.8 5.1 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg>
+  <span>¿Hablamos?</span>
+</a>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <span class="stripe-mark">Pago seguro · Stripe</span>
+    <h3 id="m-title">Reserva casi lista</h3>
+    <p id="m-text"></p>
+    <button class="btn btn-primary" onclick="document.getElementById('modal').classList.remove('open')">Entendido</button>
+  </div>
+</div>
+
+<script>
+// header border on scroll
+const hdr=document.querySelector('header');
+addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>10),{passive:true});
+document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// videos
+document.querySelectorAll('.vid').forEach(f=>{
+  const v=f.querySelector('video');
+  f.querySelector('.play').addEventListener('click',()=>{document.querySelectorAll('.vid video').forEach(o=>{if(o!==v){o.pause()}});v.controls=true;v.play();f.classList.add('playing')});
+  v.addEventListener('ended',()=>{f.classList.remove('playing');v.controls=false});
+});
+
+// booking demo
+const dias=['dom','lun','mar','mié','jue','vie','sáb'];
+const meses=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const daysEl=document.getElementById('days'), timesEl=document.getElementById('times');
+let d=new Date(), added=0;
+while(added<6){d.setDate(d.getDate()+1); if(d.getDay()===0||d.getDay()===6) continue;
+  const b=document.createElement('button'); b.className='chip day'; b.setAttribute('aria-pressed',added===0?'true':'false');
+  b.dataset.name=`${dias[d.getDay()]} ${d.getDate()} ${meses[d.getMonth()]}`; b.dataset.seed=d.getDate();
+  b.innerHTML=`<small>${dias[d.getDay()]}</small><b>${d.getDate()}</b><small>${meses[d.getMonth()]}</small>`; daysEl.appendChild(b); added++;}
+const slots=['10:00','11:00','12:00','16:00','17:00','18:00','19:00'];
+function renderTimes(seed){timesEl.innerHTML='';slots.forEach((t,i)=>{const b=document.createElement('button');b.className='chip';b.textContent=t;b.dataset.name=t;b.setAttribute('aria-pressed','false');if((i*3+ +seed)%4===0)b.disabled=true;timesEl.appendChild(b)});}
+renderTimes(daysEl.firstChild.dataset.seed);
+const sel=g=>document.querySelector(`[data-group="${g}"] [aria-pressed="true"]`);
+function update(){const s=sel('svc'),m=sel('mode'),dy=sel('day'),t=sel('time');
+  document.getElementById('sum').innerHTML=t?`<strong>${s.dataset.name} · ${s.dataset.price} €</strong>${m.dataset.name} · ${dy.dataset.name} a las ${t.dataset.name}`:`<strong>${s.dataset.name} · ${s.dataset.price} €</strong>Elige una hora disponible`;}
+document.querySelectorAll('[data-group]').forEach(g=>g.addEventListener('click',e=>{
+  const b=e.target.closest('.chip'); if(!b||b.disabled) return;
+  g.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true');
+  if(g.dataset.group==='day') renderTimes(b.dataset.seed);
+  update();}));
+update();
+document.getElementById('pay').addEventListener('click',()=>{
+  const t=sel('time'); const s=sel('svc'),m=sel('mode'),dy=sel('day');
+  document.getElementById('m-title').textContent=t?'Reserva casi lista':'Elige una hora';
+  document.getElementById('m-text').textContent=t?`${s.dataset.name} (${m.dataset.name.toLowerCase()}), ${dy.dataset.name} a las ${t.dataset.name}. En la versión final, aquí se abre el pago seguro de ${s.dataset.price} € con Stripe y recibes la confirmación por email.`:'Selecciona una de las horas disponibles para continuar.';
+  document.getElementById('modal').classList.add('open');
+});
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')e.target.classList.remove('open')});
+</script>
+</body>
+</html>

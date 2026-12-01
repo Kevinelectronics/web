@@ -28,6 +28,19 @@ const contentSecurityPolicy = [
   ...(cmsOrigin.startsWith("https://") ? ["upgrade-insecure-requests"] : []),
 ].join("; ");
 
+const demoContentSecurityPolicy = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "img-src 'self' data:",
+  "font-src 'self' https://fonts.gstatic.com",
+  "media-src 'self'",
+  "frame-src https://www.google.com https://maps.google.com",
+  "frame-ancestors 'none'",
+  "object-src 'none'",
+  "base-uri 'self'",
+].join("; ");
+
 const securityHeaders = [
   { key: "Content-Security-Policy", value: contentSecurityPolicy },
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
@@ -43,7 +56,24 @@ const nextConfig: NextConfig = {
   },
   poweredByHeader: false,
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Static client demos in public/demos/: own CSP (Google Fonts + Maps
+      // embed) and never indexed. Later entries override the same key.
+      {
+        source: "/demos/:path*",
+        headers: [
+          { key: "Content-Security-Policy", value: demoContentSecurityPolicy },
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        ],
+      },
+    ];
+  },
+  // public/demos/<client>/index.html served at /demos/<client>.
+  async rewrites() {
+    return {
+      beforeFiles: [{ source: "/demos/:slug", destination: "/demos/:slug/index.html" }],
+    };
   },
   // Next's default list of bots that get metadata rendered in <head> leaves
   // out Googlebot (it assumes JS rendering). With streamed metadata, routes
