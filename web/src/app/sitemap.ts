@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
 import { siteUrl } from "@/content/site";
-import { getArticles } from "@/lib/strapi";
+import { getArticles, isSyndicatedCopy } from "@/lib/strapi";
 import { serviceIds, serviceSlugs } from "@/content/services";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -36,8 +36,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const article of articles) {
       // Articles syndicated from elsewhere (Medium, ...) declare that source
       // as their canonical URL — listing them here too would tell Google to
-      // index a page that itself says "the real one is over there".
-      if (article.sourceUrl) continue;
+      // index a page that itself says "the real one is over there". Spanish
+      // translations of those posts are canonical here, so they stay in.
+      if (isSyndicatedCopy(article, locale)) continue;
 
       entries.push({
         url: `${siteUrl}/${locale}/articles/${article.slug}`,

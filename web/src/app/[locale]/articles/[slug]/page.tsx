@@ -10,8 +10,9 @@ import { Link } from "@/i18n/navigation";
 import {
   findArticleElsewhere,
   getArticleBySlug,
-  getArticleTranslationSlug,
+  getArticleTranslation,
   getRelatedArticles,
+  isSyndicatedCopy,
   strapiImageUrl,
 } from "@/lib/strapi";
 import { routing } from "@/i18n/routing";
@@ -19,7 +20,12 @@ import { buildMetaDescription, extractFaqs, jsonLdHtml } from "@/lib/seo";
 import { siteUrl, socials } from "@/content/site";
 import MarkdownParagraph from "@/components/MarkdownParagraph";
 
-/** hreflang map for an article: this locale plus every published translation. */
+/**
+ * hreflang map for an article: this locale plus every published translation
+ * that is itself canonical here. A translation that's a syndicated copy
+ * points its canonical at Medium/dev.to, so pointing hreflang at it would
+ * send Google to a page that says "index the other one".
+ */
 async function articleLanguages(
   documentId: string,
   locale: string,
@@ -28,8 +34,10 @@ async function articleLanguages(
   const languages: Record<string, string> = { [locale]: `/${locale}/articles/${slug}` };
   for (const other of routing.locales) {
     if (other === locale) continue;
-    const translated = await getArticleTranslationSlug(documentId, other);
-    if (translated) languages[other] = `/${other}/articles/${translated}`;
+    const translated = await getArticleTranslation(documentId, other);
+    if (translated && !isSyndicatedCopy(translated, other)) {
+      languages[other] = `/${other}/articles/${translated.slug}`;
+    }
   }
   return Object.keys(languages).length > 1 ? languages : undefined;
 }
@@ -53,7 +61,8 @@ export async function generateMetadata({
   // copies of the same article (it would otherwise favor Medium's higher
   // domain authority anyway, but without a canonical both copies risk being
   // flagged as duplicate content instead of just one deferring to the other).
-  const canonical = article.sourceUrl || `/${locale}/articles/${slug}`;
+  const syndicated = isSyndicatedCopy(article, locale);
+  const canonical = syndicated ? article.sourceUrl! : `/${locale}/articles/${slug}`;
   const description = buildMetaDescription(article.excerpt, article.content);
 
   return {
@@ -67,7 +76,7 @@ export async function generateMetadata({
       canonical,
       // hreflang only for local originals — syndicated copies already point
       // their canonical at Medium.
-      languages: article.sourceUrl ? undefined : await articleLanguages(article.documentId, locale, slug),
+      languages: syndicated ? undefined : await articleLanguages(article.documentId, locale, slug),
     },
     openGraph: {
       type: "article",
@@ -130,7 +139,7 @@ export default async function ArticlePage({
   // Only claim Article schema for content we're the canonical source for —
   // syndicated posts already point their canonical (and sitemap entry)
   // elsewhere, so asserting mainEntityOfPage here would contradict that.
-  const articleJsonLd = article.sourceUrl
+  const articleJsonLd = isSyndicatedCopy(article, locale)
     ? null
     : {
         "@context": "https://schema.org",

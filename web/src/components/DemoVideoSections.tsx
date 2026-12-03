@@ -18,7 +18,8 @@ export const demoVideo = {
   src: "/videos/eodhd-mcp-demo.mp4",
   poster: "/videos/eodhd-mcp-demo-poster.jpg",
   duration: "PT26S",
-  uploadDate: "2026-11-10",
+  // Google wants a full ISO 8601 datetime with timezone, not a bare date.
+  uploadDate: "2026-11-10T09:00:00+00:00",
 };
 
 export function DemoReelSection() {

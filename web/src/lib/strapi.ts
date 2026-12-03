@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { strapiUrl } from "@/content/site";
 
 export type StrapiImage = {
@@ -43,12 +44,21 @@ type StrapiListResponse<T> = {
 // scaling to zero and ate the free compute-hour quota.
 export const STRAPI_CACHE_TAG = "strapi";
 
+class StrapiNotFoundError extends Error {
+  constructor(path: string) {
+    super(`Strapi 404: ${path}`);
+  }
+}
+
 async function strapiFetch<T>(path: string): Promise<T> {
   const res = await fetch(`${strapiUrl}/api${path}`, {
     next: { revalidate: 86400, tags: [STRAPI_CACHE_TAG] },
     signal: AbortSignal.timeout(8000),
   });
 
+  if (res.status === 404) {
+    throw new StrapiNotFoundError(path);
+  }
   if (!res.ok) {
     throw new Error(`Strapi request failed (${res.status}): ${path}`);
   }
@@ -116,33 +126,60 @@ export async function getArticlesFeaturedFirst(
   return [...featured, ...all.filter((a) => !featuredIds.has(a.id))];
 }
 
-export async function getArticleBySlug(
+// No try/catch on purpose: "not found" (empty result) and "CMS unreachable"
+// must stay different. Swallowing a timeout here used to make
+// generateMetadata return {} — the page then went out as a 200 with no
+// canonical, description, hreflang or OG image (seen on 55 pages right after
+// a cache purge). Letting the error through makes Next answer 500, which
+// Googlebot retries later instead of indexing a stripped-down page.
+//
+// cache() makes generateMetadata and the page share one lookup per request,
+// so they can't disagree about whether the article exists.
+export const getArticleBySlug = cache(async function getArticleBySlug(
   slug: string,
   locale: string,
 ): Promise<Article | null> {
+  const json = await strapiFetch<StrapiListResponse<Article>>(
+    `/articles?locale=${encodeURIComponent(locale)}&filters[slug][$eq]=${encodeURIComponent(slug)}&populate=coverImage,tags&status=published`,
+  );
+  return json.data[0] ?? null;
+});
+
+/**
+ * The same article (Strapi document) in another locale, if published there.
+ * Strapi answers 404 when the document has no published entry in that
+ * locale — that's "not translated", not an error. Anything else throws.
+ */
+export async function getArticleTranslation(
+  documentId: string,
+  locale: string,
+): Promise<{ slug: string; sourceUrl?: string | null } | null> {
   try {
-    const json = await strapiFetch<StrapiListResponse<Article>>(
-      `/articles?locale=${encodeURIComponent(locale)}&filters[slug][$eq]=${encodeURIComponent(slug)}&populate=coverImage,tags&status=published`,
+    const json = await strapiFetch<{ data: { slug: string; sourceUrl?: string | null } | null }>(
+      `/articles/${encodeURIComponent(documentId)}?locale=${encodeURIComponent(locale)}&fields[0]=slug&fields[1]=sourceUrl&status=published`,
     );
-    return json.data[0] ?? null;
-  } catch {
-    return null;
+    return json.data ?? null;
+  } catch (error) {
+    if (error instanceof StrapiNotFoundError) return null;
+    throw error;
   }
 }
 
-/** Slug of the same article (Strapi document) in another locale, if published there. */
-export async function getArticleTranslationSlug(
-  documentId: string,
+/**
+ * Syndicated copies (Medium, dev.to, ...) are English posts, so only the
+ * `en` entry is a true copy that defers its canonical to the source. A
+ * Spanish translation carrying the same sourceUrl is a different-language
+ * page: canonicalizing it to an English URL is wrong (Google ignores
+ * cross-language canonicals or drops the page), so it stays self-canonical,
+ * gets hreflang and goes in the sitemap like any local original.
+ */
+export const SYNDICATION_LOCALE = "en";
+
+export function isSyndicatedCopy(
+  article: { sourceUrl?: string | null },
   locale: string,
-): Promise<string | null> {
-  try {
-    const json = await strapiFetch<{ data: { slug: string } | null }>(
-      `/articles/${encodeURIComponent(documentId)}?locale=${encodeURIComponent(locale)}&fields[0]=slug&status=published`,
-    );
-    return json.data?.slug ?? null;
-  } catch {
-    return null;
-  }
+): boolean {
+  return Boolean(article.sourceUrl) && locale === SYNDICATION_LOCALE;
 }
 
 /**
@@ -161,9 +198,9 @@ export async function findArticleElsewhere(
     if (other === locale) continue;
     const article = await getArticleBySlug(slug, other);
     if (!article) continue;
-    const translated = await getArticleTranslationSlug(article.documentId, locale);
+    const translated = await getArticleTranslation(article.documentId, locale);
     return translated
-      ? `/${locale}/articles/${translated}`
+      ? `/${locale}/articles/${translated.slug}`
       : `/${other}/articles/${article.slug}`;
   }
   return null;
