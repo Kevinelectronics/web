@@ -1,4 +1,8 @@
 import type { Core } from "@strapi/strapi";
+import {
+  registerScheduledPublishMiddleware,
+  startScheduledPublishing,
+} from "./scheduled-publish";
 
 /**
  * Grants the public role read-only access to published articles and tags,
@@ -92,9 +96,11 @@ function registerSiteRevalidation(strapi: Core.Strapi) {
 export default {
   register({ strapi }: { strapi: Core.Strapi }) {
     registerSiteRevalidation(strapi);
+    registerScheduledPublishMiddleware(strapi);
   },
 
   async bootstrap({ strapi }: { strapi: Core.Strapi }) {
     await grantPublicArticleReadAccess(strapi);
+    startScheduledPublishing(strapi);
   },
 };
