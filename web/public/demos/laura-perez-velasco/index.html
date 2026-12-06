@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Laura Pérez Velasco · Psicóloga en Santa Cruz de Tenerife</title>
-<meta name="description" content="Psicóloga en Santa Cruz de Tenerife. Terapia individual, EMDR y Breathwork, presencial y online. Reserva tu sesión.">
+<meta name="description" content="Psicóloga en Santa Cruz de Tenerife. Terapia individual, EMDR y Breathwork en consulta, en el centro de Santa Cruz. Reserva tu sesión online.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=DM+Sans:opsz,wght@9..40,400..600&display=swap" rel="stylesheet">
@@ -132,29 +132,74 @@ header.scrolled{border-color:var(--line)}
 
 /* pricing + booking */
 .book{background:var(--blush)}
-.book-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
 .prices{display:flex;flex-direction:column;gap:14px;margin-top:34px}
 .price{display:flex;justify-content:space-between;align-items:center;background:var(--cream);border-radius:16px;padding:22px 26px;gap:20px}
 .price h3{font-size:21px}
 .price small{color:var(--muted);font-size:14px}
 .price .amt{font-family:var(--serif);font-size:30px;color:var(--plum);white-space:nowrap}
-.book-note{font-size:14px;color:var(--muted);margin-top:18px}
-.widget{background:var(--white);border-radius:24px;padding:34px;box-shadow:0 30px 60px -30px #3b1f2c4d}
-.widget h3{font-size:26px;margin-bottom:6px}
-.widget .sub{font-size:14.5px;color:var(--muted);margin-bottom:24px}
-.w-label{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:22px 0 10px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1.5px solid var(--line);background:var(--cream);border-radius:12px;padding:10px 14px;font:inherit;font-size:14.5px;color:var(--ink);cursor:pointer;transition:.2s}
-.chip:hover{border-color:var(--rose)}
-.chip[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:var(--cream)}
-.chip.day{display:flex;flex-direction:column;align-items:center;min-width:62px;line-height:1.25}
-.chip.day b{font-size:19px;font-family:var(--serif);font-weight:500}
-.chip.day small{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;opacity:.75}
-.chip:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
-.summary{margin-top:26px;border-top:1px dashed var(--line);padding-top:20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.summary p{font-size:14.5px;color:var(--muted)}
-.summary strong{color:var(--plum);font-size:16px;display:block}
-.secure{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-top:16px}
+
+/* reservas estilo Cal.com */
+.book-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:34px;flex-wrap:wrap}
+.book-head p{max-width:420px;color:var(--ink)}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px}
+.price{display:flex;justify-content:space-between;align-items:center;background:var(--cream);border-radius:16px;padding:20px 22px;gap:16px;border:1.5px solid transparent;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.2s}
+.price:hover{border-color:#e6b8c6}
+.price[aria-pressed="true"]{border-color:var(--plum);background:var(--white)}
+.price h3{font-size:20px}
+.price small{color:var(--muted);font-size:14px}
+.price .amt{font-family:var(--serif);font-size:28px;color:var(--plum);white-space:nowrap}
+.cal{background:var(--white);border-radius:22px;box-shadow:0 30px 60px -30px #3b1f2c4d;display:grid;grid-template-columns:270px 1fr;min-height:470px;overflow:hidden;font-size:15px}
+.cal-info{padding:28px 26px;border-right:1px solid var(--line)}
+.cal-info img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:top}
+.cal-info .who{color:var(--muted);font-size:14px;margin:12px 0 4px}
+.cal-info h3{font-size:24px;margin-bottom:18px}
+.cal-info ul{list-style:none;display:flex;flex-direction:column;gap:12px;color:var(--ink);font-size:14.5px}
+.cal-info li{display:flex;gap:10px;align-items:flex-start}
+.cal-info li[hidden]{display:none}
+.cal-info svg{flex:none;margin-top:2px;color:var(--muted)}
+.cal-main{display:grid;grid-template-columns:1fr 210px}
+.cal-month{padding:28px 26px}
+.cal-month header{position:static;background:none;backdrop-filter:none;border:0;display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.cal-month header b{font-weight:600;color:var(--plum)}
+.cal-nav{display:flex;gap:6px}
+.cal-nav button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--white);cursor:pointer;color:var(--plum)}
+.cal-nav button:disabled{opacity:.3;cursor:default}
+.grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.grid7 .dow{font-size:11.5px;letter-spacing:.08em;color:var(--muted);padding-bottom:6px;text-transform:uppercase}
+.day{height:44px;border-radius:10px;border:0;font:inherit;font-size:15px;background:transparent;color:#c9bcc2;cursor:default}
+.day.av{background:var(--sand);color:var(--plum);font-weight:600;cursor:pointer}
+.day.av:hover{outline:1.5px solid var(--plum)}
+.day.sel{background:var(--plum);color:var(--cream)}
+.cal-times{border-left:1px solid var(--line);padding:28px 18px;max-height:470px;overflow:auto}
+.cal-times p{font-weight:600;color:var(--plum);margin-bottom:14px}
+.slot{display:block;width:100%;padding:11px;margin-bottom:8px;border-radius:10px;border:1.5px solid var(--line);background:var(--white);font:inherit;font-weight:600;color:var(--plum);cursor:pointer}
+.slot:hover{border-color:var(--plum)}
+.cal-times .empty{font-weight:400;color:var(--muted);font-size:14px;text-transform:none}
+.cal-step{padding:30px 32px;display:none}
+.cal-step.on{display:block}
+.cal-step h4{font-family:var(--serif);font-weight:400;font-size:24px;color:var(--plum);margin-bottom:18px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:14px;font-weight:600;color:var(--plum);margin-bottom:6px}
+.field input,.field textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:var(--cream);color:var(--ink)}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--plum)}
+.check{display:flex;gap:10px;font-size:14px;color:var(--muted);margin:6px 0 20px;align-items:flex-start}
+.row-btns{display:flex;gap:10px;flex-wrap:wrap}
+.pay-box{border:1.5px solid var(--line);border-radius:14px;padding:20px;margin-bottom:20px}
+.pay-line{display:flex;justify-content:space-between;padding:6px 0;font-size:15px}
+.pay-line.total{border-top:1px dashed var(--line);margin-top:8px;padding-top:12px;font-weight:600;color:var(--plum)}
+.pay-methods{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.pay-methods span{border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-size:12.5px;font-weight:600;color:var(--ink)}
+.stripe{color:#635BFF;font-weight:700}
+.done{text-align:center;padding:10px 0}
+.done .ok{width:58px;height:58px;border-radius:50%;background:#E5F4EA;color:#2F8A55;display:grid;place-items:center;margin:0 auto 16px}
+.done dl{display:grid;grid-template-columns:110px 1fr;gap:10px 16px;text-align:left;max-width:440px;margin:22px auto;font-size:15px}
+.done dt{color:var(--muted)}
+.done dd{color:var(--plum);font-weight:600}
+.done .small{font-size:14px;color:var(--muted);max-width:440px;margin:0 auto 16px}
+.cal-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:14px;padding:0 6px}
+.form-err{color:var(--rose-deep);font-size:13.5px;margin-bottom:12px;display:none}
+@media (max-width:960px){.prices{grid-template-columns:1fr}.cal{grid-template-columns:1fr}.cal-info{border-right:0;border-bottom:1px solid var(--line)}}
+@media (max-width:640px){.cal-main{grid-template-columns:1fr}.cal-times{border-left:0;border-top:1px solid var(--line);max-height:none}.cal-month,.cal-step{padding:22px 18px}.slots-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.slots-wrap .slot{margin:0}}
 
 /* faq */
 .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
@@ -187,13 +232,6 @@ footer{padding:44px 0;font-size:14px;color:var(--muted)}
 .wa-float:hover{transform:translateY(-3px)}
 @media (max-width:760px){.wa-float{right:16px;bottom:16px;padding:14px}.wa-float span{display:none}}
 
-/* modal */
-.modal{position:fixed;inset:0;background:#3b1f2c80;display:none;place-items:center;z-index:100;padding:20px}
-.modal.open{display:grid}
-.modal-box{background:var(--cream);border-radius:24px;max-width:440px;padding:38px;text-align:center}
-.modal-box h3{margin:16px 0 12px}
-.modal-box p{color:var(--muted);font-size:15.5px;margin-bottom:24px}
-.stripe-mark{display:inline-flex;gap:8px;align-items:center;background:#635BFF;color:#fff;border-radius:8px;padding:6px 12px;font-weight:600;font-size:13px}
 
 /* reveal */
 .rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
@@ -203,7 +241,7 @@ footer{padding:44px 0;font-size:14px;color:var(--muted)}
 /* responsive */
 @media (max-width:960px){
   section{padding:80px 0}
-  .hero-grid,.about-grid,.talks-grid,.book-grid,.faq-grid,.contact-grid{grid-template-columns:1fr;gap:48px}
+  .hero-grid,.about-grid,.talks-grid,.faq-grid,.contact-grid{grid-template-columns:1fr;gap:48px}
   .hero{padding:36px 0 70px}
   .hero-img{max-width:460px}
   .hero-badge{left:16px}
@@ -217,8 +255,7 @@ footer{padding:44px 0;font-size:14px;color:var(--muted)}
   .menu-btn{display:block}
   .help-grid,.appr-grid,.steps,.creds{grid-template-columns:1fr}
   .strip-row{gap:14px 30px;font-size:19px}
-  .widget{padding:24px 20px}
-  .price{padding:18px 20px}
+    .price{padding:18px 20px}
   .price .amt{font-size:25px}
   .videos{gap:12px}
   .wrap{padding:0 16px}
@@ -257,7 +294,7 @@ footer{padding:44px 0;font-size:14px;color:var(--muted)}
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a href="#enfoques" class="btn btn-ghost">Cómo trabajo</a>
       </div>
-      <p class="hero-note"><span class="dot"></span> Presencial en Santa Cruz y online · Reserva y pago en un minuto</p>
+      <p class="hero-note"><span class="dot"></span> Consulta en el centro de Santa Cruz · Reserva y pago en un minuto</p>
     </div>
     <div class="hero-img rv">
       <img src="/demos/laura-perez-velasco/assets/retrato-sonrisa.jpg" alt="Laura Pérez Velasco, psicóloga, sonriendo">
@@ -268,7 +305,7 @@ footer{padding:44px 0;font-size:14px;color:var(--muted)}
 
 <div class="strip">
   <div class="wrap strip-row">
-    <span>Terapia individual</span><span>EMDR</span><span>Breathwork</span><span>Talleres y charlas</span><span>Online</span>
+    <span>Terapia individual</span><span>EMDR</span><span>Breathwork</span><span>Talleres y charlas</span><span>Santa Cruz de Tenerife</span>
   </div>
 </div>
 
@@ -320,7 +357,7 @@ footer{padding:44px 0;font-size:14px;color:var(--muted)}
     <div class="appr-grid">
       <article class="card rv">
         <img src="/demos/laura-perez-velasco/assets/retrato-gafas.jpg" alt="Laura en su consulta" loading="lazy" style="object-position:top">
-        <div class="card-body"><span class="tag">Presencial y online</span><h3>Terapia individual</h3><p>Sesiones de escucha y trabajo terapéutico para entender lo que te pasa, poner nombre a lo que sientes y construir nuevas formas de relacionarte contigo.</p></div>
+        <div class="card-body"><span class="tag">En consulta</span><h3>Terapia individual</h3><p>Sesiones de escucha y trabajo terapéutico para entender lo que te pasa, poner nombre a lo que sientes y construir nuevas formas de relacionarte contigo.</p></div>
       </article>
       <article class="card rv">
         <img src="/demos/laura-perez-velasco/assets/sesion-emdr-bn.jpg" alt="Sesión de terapia en consulta" loading="lazy">
@@ -371,56 +408,94 @@ footer{padding:44px 0;font-size:14px;color:var(--muted)}
     <div class="steps">
       <div class="step rv"><div class="n">01</div><h3>Reserva online</h3><p>Eliges el tipo de sesión, el día y la hora que te vienen bien, y confirmas con un pago seguro. Te llega todo por email.</p></div>
       <div class="step rv"><div class="n">02</div><h3>Primera sesión</h3><p>Nos conocemos. Me cuentas qué te trae y vemos juntas o juntos qué necesitas, sin compromiso de continuar.</p></div>
-      <div class="step rv"><div class="n">03</div><h3>Tu proceso</h3><p>Definimos un camino a tu medida y a tu ritmo, en consulta o por videollamada desde donde estés.</p></div>
+      <div class="step rv"><div class="n">03</div><h3>Tu proceso</h3><p>Definimos un camino a tu medida y a tu ritmo, en un espacio tranquilo en el centro de Santa Cruz.</p></div>
     </div>
   </div>
 </section>
 
-<!-- TARIFAS + RESERVA -->
+<!-- TARIFAS + RESERVA (demo del flujo de Cal.com + Stripe) -->
 <section class="book" id="reservar">
-  <div class="wrap book-grid">
-    <div class="rv">
-      <span class="eyebrow">Tarifas y reservas</span>
-      <h2>Reserva tu <em>sesión</em></h2>
-      <div class="prices">
-        <div class="price"><div><h3>Terapia individual</h3><small>50 min · presencial u online</small></div><div class="amt"><span class="ph">60 €</span></div></div>
-        <div class="price"><div><h3>Sesión EMDR</h3><small>75 min · presencial</small></div><div class="amt"><span class="ph">80 €</span></div></div>
-        <div class="price"><div><h3>Breathwork individual</h3><small>90 min · presencial</small></div><div class="amt"><span class="ph">90 €</span></div></div>
-      </div>
-      <p class="book-note">Puedes cambiar o cancelar tu cita gratis hasta <span class="ph">24 horas</span> antes.</p>
+  <div class="wrap">
+    <div class="book-head rv">
+      <div><span class="eyebrow">Tarifas y reservas</span><h2>Reserva tu <em>sesión</em></h2></div>
+      <p>Elige la sesión, el día y la hora. Pagas al reservar y recibes la confirmación por email. Puedes cambiar o cancelar gratis hasta <span class="ph">24 horas</span> antes.</p>
+    </div>
+    <div class="prices rv" id="services">
+      <button class="price" aria-pressed="true" data-name="Terapia individual" data-min="50" data-price="60"><div><h3>Terapia individual</h3><small>50 min · en consulta</small></div><div class="amt"><span class="ph">60 €</span></div></button>
+      <button class="price" aria-pressed="false" data-name="Sesión EMDR" data-min="75" data-price="80"><div><h3>Sesión EMDR</h3><small>75 min · en consulta</small></div><div class="amt"><span class="ph">80 €</span></div></button>
+      <button class="price" aria-pressed="false" data-name="Breathwork individual" data-min="90" data-price="90"><div><h3>Breathwork individual</h3><small>90 min · en consulta</small></div><div class="amt"><span class="ph">90 €</span></div></button>
     </div>
 
-    <div class="widget rv" id="widget">
-      <h3>Elige tu cita</h3>
-      <p class="sub">Sin llamadas ni esperas. Confirmación inmediata.</p>
+    <div class="cal rv" id="cal">
+      <aside class="cal-info">
+        <img src="/demos/laura-perez-velasco/assets/retrato-sonrisa.jpg" alt="">
+        <p class="who">Laura Pérez Velasco</p>
+        <h3 id="ev-name">Terapia individual</h3>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="ev-min">50 min</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="2"/></svg><span>En consulta: C. Viera y Clavijo, 2, Santa Cruz de Tenerife</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="13" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 10h18" stroke="currentColor" stroke-width="2"/></svg><span id="ev-price">60,00 €</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" stroke="currentColor" stroke-width="2"/></svg><span>Hora de Canarias</span></li>
+          <li id="ev-when" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2"/></svg><span></span></li>
+        </ul>
+      </aside>
 
-      <div class="w-label">Sesión</div>
-      <div class="chips" data-group="svc">
-        <button class="chip" aria-pressed="true" data-price="60" data-name="Terapia individual">Terapia individual</button>
-        <button class="chip" aria-pressed="false" data-price="80" data-name="Sesión EMDR">EMDR</button>
-        <button class="chip" aria-pressed="false" data-price="90" data-name="Breathwork individual">Breathwork</button>
+      <div>
+        <!-- paso 1: día y hora -->
+        <div class="cal-main" id="step-date">
+          <div class="cal-month">
+            <header><b id="m-label"></b><div class="cal-nav"><button id="m-prev" aria-label="Mes anterior">‹</button><button id="m-next" aria-label="Mes siguiente">›</button></div></header>
+            <div class="grid7" id="m-grid"></div>
+          </div>
+          <div class="cal-times"><p id="t-label">Elige un día</p><div class="slots-wrap" id="t-list"></div></div>
+        </div>
+
+        <!-- paso 2: datos -->
+        <div class="cal-step" id="step-form">
+          <h4>Tus datos</h4>
+          <div class="field"><label for="f-name">Nombre y apellidos *</label><input id="f-name" autocomplete="off"></div>
+          <div class="field"><label for="f-email">Email *</label><input id="f-email" type="email" autocomplete="off"></div>
+          <div class="field"><label for="f-tel">Teléfono *</label><input id="f-tel" type="tel" autocomplete="off"></div>
+          <div class="field"><label for="f-notes">¿Quieres contarme algo antes de la sesión? (opcional)</label><textarea id="f-notes" rows="2"></textarea></div>
+          <label class="check"><input type="checkbox" id="f-ok"> He leído y acepto la <a href="#">política de privacidad</a>.</label>
+          <p class="form-err" id="f-err">Rellena nombre, email y teléfono y acepta la política de privacidad.</p>
+          <div class="row-btns"><button class="btn btn-ghost" data-back="date">Atrás</button><button class="btn btn-primary" id="to-pay">Continuar al pago</button></div>
+        </div>
+
+        <!-- paso 3: pago -->
+        <div class="cal-step" id="step-pay">
+          <h4>Pago seguro</h4>
+          <div class="pay-box">
+            <div class="pay-line"><span id="p-name"></span><span id="p-amt"></span></div>
+            <div class="pay-line"><span style="color:var(--muted)" id="p-when"></span></div>
+            <div class="pay-line total"><span>Total</span><span id="p-total"></span></div>
+          </div>
+          <p style="font-size:14.5px;color:var(--muted)">Al pulsar el botón se abre el pago de <span class="stripe">stripe</span>. Laura no ve ni guarda los datos de tu tarjeta.</p>
+          <div class="pay-methods"><span>Visa</span><span>Mastercard</span><span>Apple Pay</span><span>Google Pay</span></div>
+          <div class="row-btns"><button class="btn btn-ghost" data-back="form">Atrás</button><button class="btn btn-primary" id="do-pay">Pagar</button></div>
+        </div>
+
+        <!-- paso 4: confirmación -->
+        <div class="cal-step" id="step-done">
+          <div class="done">
+            <div class="ok"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h4>Tu cita está confirmada</h4>
+            <dl>
+              <dt>Qué</dt><dd id="d-what"></dd>
+              <dt>Cuándo</dt><dd id="d-when"></dd>
+              <dt>Dónde</dt><dd>C. Viera y Clavijo, 2 · Santa Cruz de Tenerife</dd>
+              <dt>Pagado</dt><dd id="d-paid"></dd>
+            </dl>
+            <p class="small">Te hemos enviado la confirmación a <b id="d-email"></b>. Recibirás un recordatorio 24 horas antes. Desde ese email puedes cambiar o cancelar la cita.</p>
+            <div class="row-btns" style="justify-content:center"><a class="btn btn-ghost" href="#" onclick="return false">Añadir a mi calendario</a><button class="btn btn-primary" id="restart">Hacer otra reserva</button></div>
+          </div>
+        </div>
       </div>
-
-      <div class="w-label">Modalidad</div>
-      <div class="chips" data-group="mode">
-        <button class="chip" aria-pressed="true" data-name="Presencial">Presencial</button>
-        <button class="chip" aria-pressed="false" data-name="Online">Online</button>
-      </div>
-
-      <div class="w-label">Día</div>
-      <div class="chips" data-group="day" id="days"></div>
-
-      <div class="w-label">Hora</div>
-      <div class="chips" data-group="time" id="times"></div>
-
-      <div class="summary">
-        <p id="sum">Elige día y hora</p>
-        <button class="btn btn-primary" id="pay">Reservar y pagar</button>
-      </div>
-      <div class="secure"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2"/></svg> Pago seguro con tarjeta, Apple Pay o Google Pay</div>
     </div>
+    <div class="cal-foot"><span>Reservas con Cal.com · Pagos con Stripe</span><span>Demo: no se guarda ningún dato ni se realiza ningún cargo</span></div>
   </div>
 </section>
+
 
 <!-- FAQ -->
 <section id="faq">
@@ -430,7 +505,7 @@ footer{padding:44px 0;font-size:14px;color:var(--muted)}
       <h2>Lo que suele <em>preguntarse</em> antes de empezar</h2>
     </div>
     <div class="rv">
-      <details open><summary>¿Las sesiones son presenciales u online?</summary><p>Las dos opciones. Atiendo en consulta en el centro de Santa Cruz de Tenerife y por videollamada, para que puedas hacer terapia desde cualquier lugar.</p></details>
+      <details open><summary>¿Dónde son las sesiones?</summary><p>En mi consulta de la calle Viera y Clavijo, 2, en pleno centro de Santa Cruz de Tenerife. Al reservar recibes la dirección y un recordatorio el día antes.</p></details>
       <details><summary>¿Qué es EMDR y para qué sirve?</summary><p>EMDR es una terapia que facilita el reprocesamiento de recuerdos traumáticos o perturbadores mediante estimulación bilateral. Está especialmente indicada para trauma, ansiedad, duelos y experiencias que siguen afectando al presente.</p></details>
       <details><summary>¿Qué es el Breathwork? ¿Es para mí?</summary><p>Es un trabajo guiado con la respiración consciente que ayuda a liberar tensión y emociones guardadas en el cuerpo. Antes de empezar valoramos juntas o juntos si es adecuado para ti.</p></details>
       <details><summary>¿Cuántas sesiones voy a necesitar?</summary><p>Depende de cada persona y de lo que quieras trabajar. En la primera sesión te doy una orientación honesta sobre el proceso.</p></details>
@@ -477,14 +552,7 @@ footer{padding:44px 0;font-size:14px;color:var(--muted)}
   <span>¿Hablamos?</span>
 </a>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true">
-  <div class="modal-box">
-    <span class="stripe-mark">Pago seguro · Stripe</span>
-    <h3 id="m-title">Reserva casi lista</h3>
-    <p id="m-text"></p>
-    <button class="btn btn-primary" onclick="document.getElementById('modal').classList.remove('open')">Entendido</button>
-  </div>
-</div>
+
 
 <script>
 // header border on scroll
@@ -503,34 +571,58 @@ document.querySelectorAll('.vid').forEach(f=>{
   v.addEventListener('ended',()=>{f.classList.remove('playing');v.controls=false});
 });
 
-// booking demo
-const dias=['dom','lun','mar','mié','jue','vie','sáb'];
-const meses=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
-const daysEl=document.getElementById('days'), timesEl=document.getElementById('times');
-let d=new Date(), added=0;
-while(added<6){d.setDate(d.getDate()+1); if(d.getDay()===0||d.getDay()===6) continue;
-  const b=document.createElement('button'); b.className='chip day'; b.setAttribute('aria-pressed',added===0?'true':'false');
-  b.dataset.name=`${dias[d.getDay()]} ${d.getDate()} ${meses[d.getMonth()]}`; b.dataset.seed=d.getDate();
-  b.innerHTML=`<small>${dias[d.getDay()]}</small><b>${d.getDate()}</b><small>${meses[d.getMonth()]}</small>`; daysEl.appendChild(b); added++;}
-const slots=['10:00','11:00','12:00','16:00','17:00','18:00','19:00'];
-function renderTimes(seed){timesEl.innerHTML='';slots.forEach((t,i)=>{const b=document.createElement('button');b.className='chip';b.textContent=t;b.dataset.name=t;b.setAttribute('aria-pressed','false');if((i*3+ +seed)%4===0)b.disabled=true;timesEl.appendChild(b)});}
-renderTimes(daysEl.firstChild.dataset.seed);
-const sel=g=>document.querySelector(`[data-group="${g}"] [aria-pressed="true"]`);
-function update(){const s=sel('svc'),m=sel('mode'),dy=sel('day'),t=sel('time');
-  document.getElementById('sum').innerHTML=t?`<strong>${s.dataset.name} · ${s.dataset.price} €</strong>${m.dataset.name} · ${dy.dataset.name} a las ${t.dataset.name}`:`<strong>${s.dataset.name} · ${s.dataset.price} €</strong>Elige una hora disponible`;}
-document.querySelectorAll('[data-group]').forEach(g=>g.addEventListener('click',e=>{
-  const b=e.target.closest('.chip'); if(!b||b.disabled) return;
-  g.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true');
-  if(g.dataset.group==='day') renderTimes(b.dataset.seed);
-  update();}));
-update();
-document.getElementById('pay').addEventListener('click',()=>{
-  const t=sel('time'); const s=sel('svc'),m=sel('mode'),dy=sel('day');
-  document.getElementById('m-title').textContent=t?'Reserva casi lista':'Elige una hora';
-  document.getElementById('m-text').textContent=t?`${s.dataset.name} (${m.dataset.name.toLowerCase()}), ${dy.dataset.name} a las ${t.dataset.name}. En la versión final, aquí se abre el pago seguro de ${s.dataset.price} € con Stripe y recibes la confirmación por email.`:'Selecciona una de las horas disponibles para continuar.';
-  document.getElementById('modal').classList.add('open');
-});
-document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')e.target.classList.remove('open')});
+// ---- demo del flujo de reservas (imita Cal.com + Stripe; no envía nada) ----
+const $=id=>document.getElementById(id);
+const fmtDay=new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long'});
+const fmtMonth=new Intl.DateTimeFormat('es-ES',{month:'long',year:'numeric'});
+const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+const eur=n=>n.toLocaleString('es-ES',{minimumFractionDigits:2})+' €';
+const today=new Date(); today.setHours(0,0,0,0);
+let view=new Date(today.getFullYear(),today.getMonth(),1), selDay=null, selTime=null;
+let svc=document.querySelector('#services [aria-pressed="true"]');
+// Disponibilidad de ejemplo: lunes a viernes, mañanas y tardes; algún hueco ya ocupado
+const baseSlots=['09:30','11:00','12:30','16:30','18:00','19:30'];
+const isOpen=d=>d>today&&d.getDay()>0&&d.getDay()<6&&d.getDate()%7!==3;
+const slotsFor=d=>baseSlots.filter((t,i)=>(d.getDate()+i*2)%5!==0);
+function show(step){['date','form','pay','done'].forEach(s=>$('step-'+s).classList.toggle('on',s===step));$('step-date').style.display=step==='date'?'':'none';}
+function renderMonth(){
+  $('m-label').textContent=cap(fmtMonth.format(view));
+  $('m-prev').disabled=view<=new Date(today.getFullYear(),today.getMonth(),1);
+  const g=$('m-grid'); g.innerHTML='';
+  ['lun','mar','mié','jue','vie','sáb','dom'].forEach(d=>{const e=document.createElement('div');e.className='dow';e.textContent=d;g.appendChild(e)});
+  const first=(view.getDay()+6)%7; for(let i=0;i<first;i++)g.appendChild(document.createElement('div'));
+  const days=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+  for(let n=1;n<=days;n++){const d=new Date(view.getFullYear(),view.getMonth(),n);const b=document.createElement('button');b.className='day';b.textContent=n;
+    if(isOpen(d)){b.classList.add('av');b.onclick=()=>{selDay=d;renderMonth();renderTimes()}}else b.disabled=true;
+    if(selDay&&+d===+selDay)b.classList.add('sel'); g.appendChild(b)}
+}
+function renderTimes(){const l=$('t-list');l.innerHTML='';
+  if(!selDay){$('t-label').textContent='Elige un día';return}
+  $('t-label').textContent=cap(fmtDay.format(selDay));
+  slotsFor(selDay).forEach(t=>{const b=document.createElement('button');b.className='slot';b.textContent=t;b.onclick=()=>{selTime=t;updateInfo();show('form')};l.appendChild(b)});
+}
+function whenText(){return selDay?`${cap(fmtDay.format(selDay))} · ${selTime}`:''}
+function updateInfo(){
+  $('ev-name').textContent=svc.dataset.name; $('ev-min').textContent=svc.dataset.min+' min'; $('ev-price').textContent=eur(+svc.dataset.price);
+  const w=$('ev-when'); w.hidden=!selTime; w.querySelector('span').textContent=whenText();
+}
+document.querySelectorAll('#services .price').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#services .price').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');svc=b;updateInfo();
+  if(!$('step-done').classList.contains('on')&&selTime){}else{selTime=null;updateInfo();show('date')}
+  $('cal').scrollIntoView({behavior:'smooth',block:'nearest'});
+}));
+$('m-prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);renderMonth()};
+$('m-next').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);renderMonth()};
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{if(b.dataset.back==='date'){selTime=null;updateInfo()}show(b.dataset.back)});
+$('to-pay').onclick=()=>{const ok=$('f-name').value.trim()&&/\S+@\S+\.\S+/.test($('f-email').value)&&$('f-tel').value.trim()&&$('f-ok').checked;
+  $('f-err').style.display=ok?'none':'block'; if(!ok)return;
+  $('p-name').textContent=`${svc.dataset.name} (${svc.dataset.min} min)`;$('p-amt').textContent=eur(+svc.dataset.price);
+  $('p-when').textContent=whenText();$('p-total').textContent=eur(+svc.dataset.price);$('do-pay').textContent='Pagar '+eur(+svc.dataset.price);show('pay')};
+$('do-pay').onclick=()=>{$('d-what').textContent=`${svc.dataset.name} · ${svc.dataset.min} min`;$('d-when').textContent=whenText();
+  $('d-paid').textContent=eur(+svc.dataset.price)+' con tarjeta';$('d-email').textContent=$('f-email').value.trim();show('done')};
+$('restart').onclick=()=>{selDay=null;selTime=null;['f-name','f-email','f-tel','f-notes'].forEach(i=>$(i).value='');$('f-ok').checked=false;updateInfo();renderMonth();renderTimes();show('date')};
+renderMonth();renderTimes();updateInfo();show('date');
+
 </script>
 </body>
 </html>
