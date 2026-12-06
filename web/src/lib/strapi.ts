@@ -194,6 +194,22 @@ export async function findArticleElsewhere(
   locale: string,
   locales: readonly string[],
 ): Promise<string | null> {
+  // Accented variants of a slug (e.g. "…-algorítmico" for "…-algoritmico")
+  // get shared and indexed — Google even sent clicks to one that 404'd.
+  // Slugs are plain ASCII, so strip the accents and retry in every locale.
+  let decoded = slug;
+  try {
+    decoded = decodeURIComponent(slug);
+  } catch {
+    // Malformed escape sequence: keep the raw slug.
+  }
+  const ascii = decoded.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  if (ascii !== slug) {
+    if (await getArticleBySlug(ascii, locale)) return `/${locale}/articles/${ascii}`;
+    const moved = await findArticleElsewhere(ascii, locale, locales);
+    if (moved) return moved;
+  }
+
   for (const other of locales) {
     if (other === locale) continue;
     const article = await getArticleBySlug(slug, other);
