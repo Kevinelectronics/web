@@ -19,6 +19,7 @@ import { routing } from "@/i18n/routing";
 import { buildMetaDescription, extractFaqs, jsonLdHtml } from "@/lib/seo";
 import { siteUrl, socials } from "@/content/site";
 import MarkdownParagraph from "@/components/MarkdownParagraph";
+import MarkdownLink from "@/components/MarkdownLink";
 
 /**
  * hreflang map for an article: this locale plus every published translation
@@ -251,7 +252,7 @@ export default async function ArticlePage({
 
         <OutboundLinkParams>
           <div className="prose mt-10 max-w-none prose-headings:font-display prose-headings:tracking-tight prose-a:no-underline hover:prose-a:underline">
-            <ReactMarkdown remarkPlugins={[remarkGfm]} components={{ p: MarkdownParagraph }}>
+            <ReactMarkdown remarkPlugins={[remarkGfm]} components={{ p: MarkdownParagraph, a: MarkdownLink }}>
               {article.content}
             </ReactMarkdown>
           </div>
