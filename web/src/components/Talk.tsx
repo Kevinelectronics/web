@@ -4,8 +4,9 @@ import Container from "./Container";
 import ContactForm from "./ContactForm";
 import { avatarPhoto, contactEmail } from "@/content/site";
 
-export default function Talk() {
-  const t = useTranslations("talk");
+/** `namespace` lets a page bring its own contact copy (e.g. the consulting pages). */
+export default function Talk({ namespace = "talk" }: { namespace?: string }) {
+  const t = useTranslations(namespace);
 
   return (
     <section id="contact" className="scroll-mt-16 border-t border-line bg-accent py-20 text-white">

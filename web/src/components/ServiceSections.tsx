@@ -4,21 +4,31 @@ import {
   HiArrowRight,
   HiCheck,
   HiOutlineBugAnt,
+  HiOutlineCloud,
   HiOutlineCodeBracket,
+  HiOutlineEnvelopeOpen,
   HiOutlineCpuChip,
   HiOutlineFilm,
   HiOutlinePencilSquare,
   HiOutlineScale,
+  HiOutlineSquares2X2,
 } from "react-icons/hi2";
 import { FaLinkedin, FaYoutube } from "react-icons/fa";
 import type { IconType } from "react-icons";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { serviceIds, servicePath, type ServiceId } from "@/content/services";
+import {
+  consultingServiceIds,
+  contentServiceIds,
+  isConsultingService,
+  servicePath,
+  type ServiceId,
+} from "@/content/services";
 import Container from "./Container";
 import { DemoAnimation, LinkedInAnimation, YouTubeAnimation } from "./ServiceAnimations";
 import { AutomationAnimation } from "./AutomationSections";
 import { ComparisonAnimation } from "./ComparisonSections";
+import { ConsultingHeroHub } from "./ConsultingSections";
 
 type Stat = { value: string; label: string };
 type Problem = { title: string; description: string };
@@ -31,6 +41,9 @@ export const serviceIcons: Record<ServiceId, IconType> = {
   demo: HiOutlineFilm,
   automation: HiOutlineCpuChip,
   comparisons: HiOutlineScale,
+  martech: HiOutlineEnvelopeOpen,
+  sfmc: HiOutlineCloud,
+  sapcx: HiOutlineSquares2X2,
 };
 
 /** Brand colour for the channel services; the rest use the site accent. */
@@ -42,6 +55,9 @@ export const serviceIconColors: Record<ServiceId, string> = {
   demo: "text-accent",
   automation: "text-accent",
   comparisons: "text-accent",
+  martech: "text-accent",
+  sfmc: "text-[#00a1e0]",
+  sapcx: "text-[#0070f2] dark:text-[#4da3ff]",
 };
 
 const heroVisuals: Partial<Record<ServiceId, () => ReactNode>> = {
@@ -50,6 +66,9 @@ const heroVisuals: Partial<Record<ServiceId, () => ReactNode>> = {
   demo: () => <DemoAnimation />,
   automation: () => <AutomationAnimation />,
   comparisons: () => <ComparisonAnimation />,
+  martech: () => <ConsultingHeroHub id="martech" />,
+  sfmc: () => <ConsultingHeroHub id="sfmc" />,
+  sapcx: () => <ConsultingHeroHub id="sapcx" />,
 };
 
 export function ServiceHero({ id }: { id: ServiceId }) {
@@ -63,6 +82,8 @@ export function ServiceHero({ id }: { id: ServiceId }) {
   const align = split ? "text-center lg:text-left" : "text-center";
   const justify = split ? "justify-center lg:justify-start" : "justify-center";
   const center = split ? "mx-auto lg:mx-0" : "mx-auto";
+  // Consulting pages have no content case studies; point to the experience block.
+  const consulting = isConsultingService(id);
 
   const text = (
     <div className={align}>
@@ -96,12 +117,21 @@ export function ServiceHero({ id }: { id: ServiceId }) {
         >
           {common("ctaPrimary")}
         </a>
-        <Link
-          href="/#case-studies"
-          className="rounded-full border border-line px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
-        >
-          {common("ctaSecondary")}
-        </Link>
+        {consulting ? (
+          <a
+            href="#experience"
+            className="rounded-full border border-line px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+          >
+            {common("ctaSecondaryConsulting")}
+          </a>
+        ) : (
+          <Link
+            href="/#case-studies"
+            className="rounded-full border border-line px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+          >
+            {common("ctaSecondary")}
+          </Link>
+        )}
       </div>
 
       <dl className={`${center} mt-12 grid max-w-2xl grid-cols-3 gap-4 border-t border-line pt-8`}>
@@ -207,15 +237,18 @@ export function OtherServices({ current }: { current: ServiceId }) {
   const common = useTranslations("services.common");
   const t = useTranslations("services");
   const locale = useLocale() as Locale;
+  // Each page links to the other pages of its own group (content or consulting).
+  const consulting = isConsultingService(current);
+  const group: readonly ServiceId[] = consulting ? consultingServiceIds : contentServiceIds;
 
   return (
     <section className="border-t border-line py-20">
       <Container>
         <h2 className="font-display text-2xl font-medium tracking-tight text-ink">
-          {common("otherServices")}
+          {common(consulting ? "otherConsultingServices" : "otherServices")}
         </h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {serviceIds
+          {group
             .filter((id) => id !== current)
             .map((id) => {
               const Icon = serviceIcons[id];

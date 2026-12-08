@@ -5,6 +5,7 @@ import { routing, type Locale } from "@/i18n/routing";
 import { siteUrl } from "@/content/site";
 import {
   findServiceBySlug,
+  isConsultingService,
   serviceIds,
   serviceSlugs,
   type ServiceId,
@@ -37,6 +38,14 @@ import {
   ComparisonProcess,
   comparisonExamples,
 } from "@/components/ComparisonSections";
+import {
+  ConsultingCapabilities,
+  ConsultingExperience,
+  ConsultingLogos,
+  ConsultingResults,
+  ConsultingSkills,
+  IntegrationCases,
+} from "@/components/ConsultingSections";
 import { jsonLdHtml } from "@/lib/seo";
 
 type Params = Promise<{ locale: string; service: string }>;
@@ -116,6 +125,7 @@ export default async function ServicePage({ params }: { params: Params }) {
         url,
         provider: { "@id": `${siteUrl}/#person` },
         areaServed: "Worldwide",
+        ...(isConsultingService(id) ? { audience: { "@type": "BusinessAudience", name: t("audience") } } : {}),
       },
       {
         "@type": "BreadcrumbList",
@@ -155,6 +165,40 @@ export default async function ServicePage({ params }: { params: Params }) {
     ],
   };
 
+  const faq = (
+    <Faq
+      eyebrow={common("faqEyebrow")}
+      title={common("faqTitle")}
+      items={t.raw("faq") as FaqItem[]}
+    />
+  );
+
+  // CRM / marketing automation consulting: its own layout, without the
+  // content-service blocks (logos, articles, case study, content packages).
+  if (isConsultingService(id)) {
+    return (
+      <>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }}
+        />
+        <ServiceHero id={id} />
+        <ConsultingLogos id={id} />
+        <ConsultingResults id={id} />
+        <ServiceProblem id={id} />
+        <ConsultingCapabilities id={id} />
+        <IntegrationCases id={id} />
+        <FounderJourney id={id} />
+        <ConsultingExperience id={id} />
+        {t.has("skills") && <ConsultingSkills id={id} />}
+        <ServiceIncluded id={id} />
+        {faq}
+        <OtherServices current={id} />
+        <Talk namespace={`services.${id}.talk`} />
+      </>
+    );
+  }
+
   return (
     <>
       <script
@@ -191,11 +235,7 @@ export default async function ServicePage({ params }: { params: Params }) {
       ) : (
         id !== "automation" && <ContentPackages ctaHref="#contact" />
       )}
-      <Faq
-        eyebrow={common("faqEyebrow")}
-        title={common("faqTitle")}
-        items={t.raw("faq") as FaqItem[]}
-      />
+      {faq}
       <OtherServices current={id} />
       <Talk />
     </>

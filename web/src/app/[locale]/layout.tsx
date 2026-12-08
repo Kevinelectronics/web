@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Fraunces } from "next/font/google";
+import { Montserrat, Open_Sans } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -11,15 +11,16 @@ import Footer from "@/components/Footer";
 import "../globals.css";
 import { jsonLdHtml } from "@/lib/seo";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Montserrat for headings and figures, Open Sans for body text: clearer at
+// small sizes than the previous serif/Geist pair.
+const openSans = Open_Sans({
+  variable: "--font-body",
   subsets: ["latin"],
 });
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const montserrat = Montserrat({
+  variable: "--font-heading",
   subsets: ["latin"],
-  axes: ["opsz", "SOFT", "WONK"],
 });
 
 export async function generateMetadata({
@@ -93,7 +94,27 @@ export default async function LocaleLayout({
           "SEO",
           "APIs",
           "Python",
+          "Marketing automation",
+          "Email marketing automation",
+          "Salesforce Marketing Cloud",
+          "SAP Engagement Cloud (SAP Emarsys)",
+          "SAP Marketing Cloud",
+          "SAP Sales Cloud (C4C)",
+          "SAP Service Cloud (C4C)",
+          "SAP Customer Data Cloud",
+          "CRM",
         ],
+        hasCredential: [
+          "SAP Certified Technology Associate: SAP Marketing Cloud Implementation",
+          "SAP Certified Development Associate: SAP Customer Data Cloud",
+          "SAP Certified Technology Associate: SAP Emarsys Customer Engagement Implementation",
+          "SAP Certified Application Associate: SAP Sales Cloud 2111",
+        ].map((name) => ({
+          "@type": "EducationalOccupationalCredential",
+          name,
+          credentialCategory: "certification",
+          recognizedBy: { "@type": "Organization", name: "SAP" },
+        })),
         email: `mailto:${contactEmail}`,
         sameAs: [socials.linkedin, socials.medium, socials.youtube, socials.github],
       },
@@ -113,7 +134,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${geistSans.variable} ${fraunces.variable} h-full antialiased`}
+      className={`${openSans.variable} ${montserrat.variable} h-full antialiased`}
     >
       <head>
         <script

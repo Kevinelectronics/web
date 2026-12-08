@@ -292,6 +292,946 @@
     "error": "Something went wrong. Try again or email me directly at"
   },
   "services": {
+    "consultingCommon": {
+      "cases": {
+        "eyebrow": "Integration cases",
+        "challengeLabel": "The challenge",
+        "didLabel": "What I did",
+        "resultLabel": "Result",
+        "items": {
+          "c4cQualtrics": {
+            "sector": "Retail · SAP C4C",
+            "title": "Customer feedback next to the CRM data: C4C + SAP CPI + Qualtrics",
+            "challenge": "Experience data lived in Qualtrics and customer and service data in C4C, so service teams worked with half the picture.",
+            "did": [
+              "Data integration between C4C and Qualtrics through SAP Cloud Integration (CPI)",
+              "Roles, ticket categorization, approval workflows and returns process in C4C",
+              "Go-live sessions and end-user training in Madrid and London"
+            ],
+            "result": "Survey and CRM data connected in the core CRM, live in two countries."
+          },
+          "cdcCommerce": {
+            "sector": "Retail · SAP Customer Data Cloud",
+            "title": "One customer identity across e-commerce: SAP Commerce Cloud + Customer Data Cloud",
+            "challenge": "Each storefront handled registration and login on its own, with customer data split across countries.",
+            "did": [
+              "Screen-sets for login, password reset, account update and deletion",
+              "REST API integration with SAP Commerce Cloud",
+              "Data migration between environments for five countries, with ETL in JavaScript and AWS / RDS connectors"
+            ],
+            "result": "Registration, login and consent shared across storefronts in Spain, Portugal, France, Italy and Austria."
+          },
+          "sfmcDataLake": {
+            "sector": "Pharma · Salesforce Marketing Cloud",
+            "title": "Journeys fed from the data lake in a regulated environment: data lake + APIs + SFMC",
+            "challenge": "Campaign data came from a data lake and several external APIs owned by different teams, under pharma compliance requirements.",
+            "did": [
+              "Coordinated the teams to define the data flows into SFMC",
+              "Designed marketing journeys and data automations",
+              "Validated every development and ran end-to-end tests, leading a team of 4"
+            ],
+            "result": "Journeys running on governed data, with every release tested before go-live."
+          },
+          "sfToC4c": {
+            "sector": "Retail · Salesforce to SAP C4C",
+            "title": "Moving the CRM from Salesforce to SAP C4C",
+            "challenge": "The company was replacing Salesforce with SAP C4C and needed its customer data in the new CRM for go-live.",
+            "did": [
+              "Data migration from Salesforce to C4C",
+              "Data preparation with Python and SQL extractions",
+              "Extended C4C with developers and business users, managed through Jira and Scrum"
+            ],
+            "result": "Customer data moved to C4C in time for the go-lives in Madrid and London."
+          },
+          "mktCommerce": {
+            "sector": "Retail · SAP Marketing Cloud",
+            "title": "Product recommendations from e-commerce data: SAP Commerce + Google Analytics + SAP Marketing Cloud",
+            "challenge": "Behaviour and purchase data sat in the e-commerce platform and analytics tools, out of reach of the marketing team.",
+            "did": [
+              "Integrations with the e-commerce platform, Google Analytics, Facebook and Twitter",
+              "Product web recommendations with SAP Marketing Cloud and SAP Commerce (Hybris)",
+              "Tableau dashboards to follow the results"
+            ],
+            "result": "Behaviour and purchase data driving recommendations on web and email."
+          },
+          "c4cCdcEmarsys": {
+            "sector": "Legal services · SAP CX",
+            "title": "Core CRM, identity and engagement in one design: C4C + Customer Data Cloud + Emarsys",
+            "challenge": "Duplicate accounts in the CRM and three systems that each held part of the customer.",
+            "did": [
+              "Account configuration: layouts and duplicate checks",
+              "A custom duplicate-check solution for accounts through the API",
+              "More than 300 unit tests and an integration analysis between C4C, CDC and Emarsys"
+            ],
+            "result": "Cleaner account data and a clear integration path between CRM, identity and marketing."
+          },
+          "c4cRollout": {
+            "sector": "International retail · SAP C4C",
+            "title": "Rolling out SAP Sales and Service Cloud (C4C) across Europe",
+            "challenge": "An international retailer with subsidiaries worldwide was adding European countries to its C4C instance, each with its own processes and data.",
+            "did": [
+              "Integrated the new European rollouts into the global C4C",
+              "Workflows, approval processes, layouts, translations and reports",
+              "Extensions in opportunities and sales quotes, and data migration with Data Workbench",
+              "Led a team of five supporting key users and SAP ERP issues"
+            ],
+            "result": "New countries live on the same global CRM, with key users supported day to day."
+          },
+          "sfmcRetail": {
+            "sector": "Retail · Salesforce Marketing Cloud",
+            "title": "Setting up SFMC for a retailer: FTP data automations, SQL segments and API sends",
+            "challenge": "The marketing team needed Salesforce Marketing Cloud set up to segment customers and send campaigns from its own data.",
+            "did": [
+              "Users, roles and permissions",
+              "Email templates and segmentation for each campaign",
+              "Data automations importing and exporting files by FTP",
+              "APIs to create and update contacts and trigger sends, with SQL on data views"
+            ],
+            "result": "Data arriving in SFMC automatically, segments built in SQL and sends triggered by API."
+          },
+          "insuranceGoLive": {
+            "sector": "Insurance · SAP Marketing Cloud",
+            "title": "Email campaign go-live for an insurer, with Emarsys evaluated alongside",
+            "challenge": "An insurer was launching email marketing on SAP Marketing Cloud and also wanted to understand what Emarsys would offer.",
+            "did": [
+              "Target groups and campaign configuration",
+              "Email templates customised in HTML, CSS and JavaScript",
+              "Functional guidelines for the business users",
+              "Product demos of SAP Marketing Cloud and Emarsys"
+            ],
+            "result": "Campaigns live, a business team with its own guidelines, and a clear view of both platforms."
+          },
+          "energyOps": {
+            "sector": "Energy · SAP Marketing Cloud",
+            "title": "Running email marketing day to day for an energy company: APIs, SAP Marketing Cloud and SAP HANA",
+            "challenge": "Daily data flows from several teams, robotic process automation and campaigns all touched the same marketing system.",
+            "did": [
+              "Email campaigns: templates, target groups and execution rules",
+              "Data loads and exports, OData and web service integrations",
+              "Reporting and data extraction with SQL on SAP HANA",
+              "Main contact between the client and SAP, coordination with the RPA teams and training of new joiners"
+            ],
+            "result": "One point of contact for campaigns, data flows and SAP support."
+          }
+        }
+      },
+      "experience": {
+        "eyebrow": "Experience",
+        "sectorsTitle": "Sectors",
+        "certificationsTitle": "Certifications and education",
+        "toolsTitle": "Tools and technical skills"
+      }
+    },
+    "martech": {
+      "name": "Marketing automation consulting",
+      "seoTitle": "Marketing Automation Consultant (Freelance) | SFMC & SAP",
+      "metaDescription": "Freelance marketing automation consultant: 6+ years in SAP CX and 4+ in Salesforce Marketing Cloud. Lifecycle journeys, segmentation and CRM data integration.",
+      "eyebrow": "Marketing automation consultant",
+      "audience": "Marketing, CRM and e-commerce teams in mid-size and enterprise companies",
+      "h1": "Freelance marketing automation consultant: journeys, segmentation and the data behind them",
+      "intro": "I'm a marketing automation and CRM consultant with 6+ years on SAP CX (Emarsys, Marketing Cloud, Sales and Service Cloud, Customer Data Cloud) and 4+ years on Salesforce Marketing Cloud. I design lifecycle campaigns, set up segmentation and connect the data your campaigns depend on, working remotely from Spain with international teams.",
+      "stats": [
+        {
+          "value": "+6",
+          "label": "Years in SAP CX"
+        },
+        {
+          "value": "+4",
+          "label": "Years in Salesforce Marketing Cloud"
+        },
+        {
+          "value": "~10",
+          "label": "International projects"
+        }
+      ],
+      "problemTitle": "Why marketing automation platforms underdeliver",
+      "problems": [
+        {
+          "title": "A powerful platform used as a newsletter tool",
+          "description": "SFMC or Emarsys licences end up sending batch emails, with no journeys, triggers or personalization."
+        },
+        {
+          "title": "Data that doesn't arrive, or arrives wrong",
+          "description": "Contacts, consents and purchases come from the CRM, the e-commerce site and the data lake. When the integration fails, every campaign fails with it."
+        },
+        {
+          "title": "Business and IT speak different languages",
+          "description": "Marketing knows what it wants and developers know how to build it, but nobody turns the requirement into a configuration that works."
+        }
+      ],
+      "capabilities": {
+        "eyebrow": "What I do",
+        "title": "Strategy and implementation on the platforms you already pay for",
+        "subtitle": "I work on the strategy and on the configuration itself. These are the areas I cover.",
+        "groups": [
+          {
+            "title": "Lifecycle strategy",
+            "description": "Before configuring anything, we define what each customer receives and when.",
+            "items": [
+              "Welcome and onboarding journeys",
+              "Nurturing and re-engagement campaigns",
+              "Segments and target groups based on behaviour and purchase data",
+              "Campaign rules, calendar and success metrics"
+            ]
+          },
+          {
+            "title": "Campaign operations",
+            "description": "The day-to-day work that keeps campaigns running.",
+            "items": [
+              "Target groups, execution rules and send calendars",
+              "Email templates built in HTML, CSS and JavaScript",
+              "Data loads, exports and file automations",
+              "Campaign reporting with SQL and dashboards"
+            ]
+          },
+          {
+            "title": "Platform choice and migration",
+            "description": "Deciding where your marketing automation should run, and getting it there.",
+            "items": [
+              "Side-by-side comparison of platforms for your use case",
+              "Migration planning from SAP Marketing Cloud to SAP Engagement Cloud (Emarsys)",
+              "Connecting the platform to your CRM, e-commerce and analytics",
+              "Product demos and functional guidelines for business teams"
+            ]
+          },
+          {
+            "title": "Data, integrations and AI",
+            "description": "Campaigns are only as good as the data that feeds them.",
+            "items": [
+              "CRM, CDP and e-commerce integrations via API, OData and CPI",
+              "Data preparation with SQL and Python",
+              "Customer identity and consent data (SAP Customer Data Cloud)",
+              "AI-assisted workflows with n8n"
+            ]
+          }
+        ]
+      },
+      "founder": {
+        "title": "From requirement to campaign in production",
+        "subtitle": "How a typical engagement works, from the first call to go-live.",
+        "steps": [
+          {
+            "title": "Assessment",
+            "pain": "\"We have the platform but we barely use it\"",
+            "action": "I review your setup, data and current campaigns, and gather the business requirements.",
+            "result": "A prioritized list of quick wins and gaps."
+          },
+          {
+            "title": "Design",
+            "pain": "\"We don't know which journeys to build first\"",
+            "action": "I write the functional design: journeys, segments, data flows and success metrics.",
+            "result": "A blueprint that business and IT both sign off."
+          },
+          {
+            "title": "Build and test",
+            "pain": "\"Every launch breaks something\"",
+            "action": "I configure the platform and the integrations, and run end-to-end tests before go-live.",
+            "result": "Campaigns that go live without surprises."
+          },
+          {
+            "title": "Handover",
+            "pain": "\"Only one person knows how this works\"",
+            "action": "I document everything and train your team, with support after go-live.",
+            "result": "A team that can run it on its own."
+          }
+        ]
+      },
+      "includedTitle": "What you can hire me for",
+      "included": [
+        "Audit of your marketing automation setup",
+        "Lifecycle and journey strategy",
+        "Platform configuration: SFMC, Emarsys, SAP Marketing Cloud",
+        "Data integration with CRM, e-commerce and data lake",
+        "End-to-end testing and go-live support",
+        "Documentation and team training"
+      ],
+      "faq": [
+        {
+          "question": "What does a marketing automation consultant do?",
+          "answer": "They turn marketing goals into automated campaigns that run on your platform: they define the journeys and segments, configure the tool, connect the data sources and make sure each message reaches the right person at the right time."
+        },
+        {
+          "question": "Which platforms do you work with?",
+          "answer": "Salesforce Marketing Cloud (4+ years) and SAP CX (6+ years): SAP Engagement Cloud (formerly SAP Emarsys), SAP Marketing Cloud, SAP Sales and Service Cloud (C4C) and SAP Customer Data Cloud. I hold four SAP certifications."
+        },
+        {
+          "question": "Do you also define the strategy, or only configure?",
+          "answer": "Both. I usually start with the lifecycle strategy and the requirements, and then build it on the platform, so what gets designed matches what can actually be configured."
+        },
+        {
+          "question": "Do you work freelance?",
+          "answer": "Yes, as an independent consultant, remotely from Spain. I can take on a full project or work part time alongside your team, in English or Spanish."
+        },
+        {
+          "question": "Can you help us migrate from SAP Marketing Cloud to Emarsys?",
+          "answer": "Yes. I've implemented both platforms, presented them side by side to business teams and analysed the integration between Emarsys, C4C and Customer Data Cloud, so I can plan the move of contacts, campaigns and integrations."
+        }
+      ],
+      "logosTitle": "Marketing automation platforms and the tools I connect them to",
+      "casesTitle": "Marketing automation cases: campaigns fed by real data",
+      "casesSubtitle": "Three anonymised projects where the work was the campaign itself: segments, templates, data feeds and go-live.",
+      "results": {
+        "eyebrow": "Results",
+        "title": "Marketing automation track record across platforms and sectors",
+        "items": [
+          {
+            "value": "~10",
+            "label": "International CRM and marketing projects"
+          },
+          {
+            "value": "3",
+            "label": "Marketing automation platforms: SFMC, Emarsys and SAP Marketing Cloud"
+          },
+          {
+            "value": "5",
+            "label": "Sectors: pharma, retail, insurance, energy and telecom"
+          },
+          {
+            "value": "4",
+            "label": "Data sources connected to campaigns: e-commerce, Google Analytics, Facebook and Twitter"
+          },
+          {
+            "value": "+6",
+            "label": "Years designing campaigns and segmentation on SAP"
+          },
+          {
+            "value": "+4",
+            "label": "Years building journeys in Salesforce Marketing Cloud"
+          }
+        ],
+        "clientsTitle": "Who I've built marketing automation for",
+        "clientsNote": "Names stay confidential. These are the companies and what the marketing automation work covered.",
+        "clients": [
+          {
+            "sector": "Global pharmaceutical company",
+            "tag": "Salesforce Marketing Cloud",
+            "scope": "Marketing journeys and data automations, fed from the data lake and external APIs."
+          },
+          {
+            "sector": "Insurance company",
+            "tag": "SAP Marketing Cloud · Emarsys",
+            "scope": "First email campaigns live: target groups, custom templates and guidelines for the business team."
+          },
+          {
+            "sector": "Energy company",
+            "tag": "SAP Marketing Cloud",
+            "scope": "Day-to-day email marketing: campaign rules, data loads, integrations and SQL reporting."
+          },
+          {
+            "sector": "Retail company",
+            "tag": "SAP Marketing Cloud · SAP Commerce",
+            "scope": "Product recommendations on web and email, with e-commerce, Google Analytics and social data."
+          },
+          {
+            "sector": "Retail company",
+            "tag": "Salesforce Marketing Cloud",
+            "scope": "SFMC setup: segmentation, email templates, FTP data automations and API-triggered sends."
+          },
+          {
+            "sector": "Telecom operator",
+            "tag": "SAP CX",
+            "scope": "Assessment and business blueprint, data integration design, user guides and training."
+          }
+        ]
+      },
+      "experience": {
+        "title": "6+ years in marketing automation and CRM",
+        "summary": "Most of my work has been on the campaign side of the CRM: defining target groups and segments, building templates, setting execution rules and making sure the data behind each send is right. I've done it on SAP Marketing Cloud and Emarsys since 2018 and on Salesforce Marketing Cloud for 4+ years, usually as the person between the marketing team and the developers.",
+        "sectors": [
+          "Pharma (regulated environment)",
+          "Retail and e-commerce",
+          "Insurance",
+          "Energy",
+          "Telecommunications"
+        ],
+        "certifications": [
+          "SAP Certified Technology Associate: SAP Marketing Cloud Implementation",
+          "SAP Certified Technology Associate: SAP Emarsys Customer Engagement Implementation",
+          "Master's in Big Data and Analytics (Universitat Politècnica de València)"
+        ],
+        "tools": [
+          "SQL for segmentation and reporting",
+          "HTML, CSS and JavaScript for email templates",
+          "REST and OData APIs",
+          "Python for data preparation",
+          "n8n and AI-assisted workflows",
+          "Tableau dashboards"
+        ]
+      },
+      "talk": {
+        "title": "Let's talk about your marketing automation",
+        "body": "If your platform sends campaigns but doesn't run real journeys, or the data behind them keeps breaking, tell me where you are.",
+        "closing": "I'll reply with what I'd look at first and how I could help, as a project or part time."
+      }
+    },
+    "sfmc": {
+      "name": "Salesforce Marketing Cloud consulting",
+      "seoTitle": "Salesforce Marketing Cloud Consultant (Freelance) | SFMC",
+      "metaDescription": "Freelance Salesforce Marketing Cloud consultant, 4+ years: Journey Builder, birthday and SMS campaigns, IP warming, Automation Studio, SQL and data integration.",
+      "eyebrow": "Salesforce Marketing Cloud consultant",
+      "audience": "Marketing and CRM teams running Salesforce Marketing Cloud",
+      "h1": "Freelance Salesforce Marketing Cloud consultant: journeys, automations and data that work",
+      "intro": "I'm an SFMC consultant with 4+ years on Salesforce Marketing Cloud, including my current project in the pharmaceutical sector. I build journeys in Journey Builder, from birthday campaigns to email and SMS flows with MobileConnect, plan the IP warm-up for new sending setups, write the SQL behind your segments and connect SFMC to your data lake and APIs.",
+      "stats": [
+        {
+          "value": "+4",
+          "label": "Years on Salesforce Marketing Cloud"
+        },
+        {
+          "value": "~10",
+          "label": "International CRM projects"
+        },
+        {
+          "value": "E2E",
+          "label": "Testing before every go-live"
+        }
+      ],
+      "problemTitle": "Why SFMC projects stall",
+      "problems": [
+        {
+          "title": "Journeys nobody dares to touch",
+          "description": "They were built once, they're hard to follow, and every change risks breaking the send."
+        },
+        {
+          "title": "Data that arrives late or incomplete",
+          "description": "Data Extensions depend on imports, APIs and the data lake. One broken automation and the segments go out wrong."
+        },
+        {
+          "title": "Developers waiting on unclear requirements",
+          "description": "Marketing asks for a campaign and IT needs a specification. Without someone in between, weeks go by."
+        }
+      ],
+      "capabilities": {
+        "eyebrow": "What I do",
+        "title": "What I do in Salesforce Marketing Cloud",
+        "subtitle": "Campaigns across email and SMS, deliverability, data and delivery: the four areas where SFMC projects usually get stuck.",
+        "groups": [
+          {
+            "title": "Email and SMS campaigns",
+            "description": "Journeys designed around the business goal, on the channels your customers read.",
+            "items": [
+              "Marketing journeys in Journey Builder",
+              "Birthday and anniversary campaigns triggered by a date in the customer's data",
+              "SMS campaigns with MobileConnect, alone or in the same journey as email",
+              "Email templates, content and segmentation for each campaign"
+            ]
+          },
+          {
+            "title": "Deliverability and email warm-up",
+            "description": "New IPs and sending domains need a reputation before they can send at full volume.",
+            "items": [
+              "IP warming plan for new dedicated IPs and sending setups",
+              "Daily volumes that ramp up gradually, starting with the most engaged contacts",
+              "Monitoring of bounces, unsubscribes and engagement during the warm-up",
+              "Moving regular campaigns onto the new setup once it's warm"
+            ]
+          },
+          {
+            "title": "Data and automations",
+            "description": "The data layer that every send depends on.",
+            "items": [
+              "Data automations in Automation Studio, including FTP imports and exports",
+              "Data Extensions design",
+              "SQL queries and data views",
+              "REST APIs to manage contacts and trigger sends"
+            ]
+          },
+          {
+            "title": "Integrations and delivery",
+            "description": "SFMC connected to the systems that own the data, and what gets built matches what was asked for.",
+            "items": [
+              "Data flows between SFMC and external systems (data lake, APIs)",
+              "Users, roles and permissions setup",
+              "Validation of developments and end-to-end testing before go-live",
+              "Bridge between business users and developers, leading teams of up to 4"
+            ]
+          }
+        ]
+      },
+      "founder": {
+        "title": "How an SFMC engagement works",
+        "subtitle": "From the first review of your account to journeys running in production.",
+        "steps": [
+          {
+            "title": "Review",
+            "pain": "\"Our SFMC account grew without a plan\"",
+            "action": "I review your journeys, automations, Data Extensions and data flows.",
+            "result": "A clear map of what works and what doesn't."
+          },
+          {
+            "title": "Design",
+            "pain": "\"IT doesn't understand what marketing needs\"",
+            "action": "I translate the business requirement into journeys, data models and a technical specification.",
+            "result": "A spec developers can build from."
+          },
+          {
+            "title": "Build and test",
+            "pain": "\"Every change breaks a send\"",
+            "action": "I configure or review each development and test it end to end.",
+            "result": "Journeys that go live without errors."
+          },
+          {
+            "title": "Run",
+            "pain": "\"We depend on one person\"",
+            "action": "I document the setup and train your team.",
+            "result": "A team that runs SFMC with confidence."
+          }
+        ]
+      },
+      "includedTitle": "What you can hire me for in SFMC",
+      "included": [
+        "Audit of your Salesforce Marketing Cloud account",
+        "Journey design and build in Journey Builder",
+        "Birthday, lifecycle and SMS campaigns with MobileConnect",
+        "IP warming plan for new sending setups",
+        "Data automations, Data Extensions, SQL and data views",
+        "Integrations, end-to-end testing, documentation and training"
+      ],
+      "faq": [
+        {
+          "question": "What does a Salesforce Marketing Cloud consultant do?",
+          "answer": "They design and configure the campaigns that run on SFMC: customer journeys, data automations, segments and the integrations that bring data in. They also translate what marketing needs into something developers can build."
+        },
+        {
+          "question": "How do you set up a birthday campaign in Salesforce Marketing Cloud?",
+          "answer": "With a journey in Journey Builder that picks up each contact on their birthday, read from a date field in the customer data and evaluated every day. From there the journey sends a personalised email, and an SMS through MobileConnect if the contact has opted in, and can follow up with a reminder a few days later."
+        },
+        {
+          "question": "Can Salesforce Marketing Cloud send SMS?",
+          "answer": "Yes, through MobileConnect. SMS can run as its own campaign or sit in the same Journey Builder journey as email, for example an email first and an SMS reminder for contacts who didn't open it."
+        },
+        {
+          "question": "How do you warm up a new IP in SFMC?",
+          "answer": "By sending small volumes first and increasing them over several weeks, starting with the contacts who engage the most. During the warm-up I watch bounces, unsubscribes and engagement, and only move the full campaign volume to the new IP once its reputation holds."
+        },
+        {
+          "question": "Is Salesforce Marketing Cloud a CRM?",
+          "answer": "Not exactly. SFMC is a marketing automation platform: it sends messages and runs customer journeys. The CRM, such as Salesforce Sales or Service Cloud, stores accounts, opportunities and cases. The two are usually connected so campaigns can use CRM data."
+        },
+        {
+          "question": "How much SFMC experience do you have?",
+          "answer": "More than 4 years, including roles in retail and in a regulated pharma environment, where I lead a team of 4, coordinate data flows from the data lake and APIs, and test every development end to end."
+        },
+        {
+          "question": "Do you also work with SAP?",
+          "answer": "Yes. Besides SFMC, I have 6+ years on SAP CX (Emarsys, Marketing Cloud, Sales and Service Cloud, Customer Data Cloud) and four SAP certifications, which helps when SFMC has to live alongside SAP systems."
+        },
+        {
+          "question": "Do you work remotely?",
+          "answer": "Yes. I work as an independent consultant from Spain, in English or Spanish, on full projects or part time alongside your team."
+        }
+      ],
+      "logosTitle": "Salesforce Marketing Cloud and the systems around it",
+      "casesTitle": "Salesforce Marketing Cloud cases: data in, journeys out",
+      "casesSubtitle": "Three anonymised SFMC projects, from setting up an account to running journeys on data-lake data in pharma.",
+      "results": {
+        "eyebrow": "Results",
+        "title": "Track record as a Salesforce Marketing Cloud consultant",
+        "items": [
+          {
+            "value": "+4",
+            "label": "Years as a Salesforce Marketing Cloud consultant"
+          },
+          {
+            "value": "4",
+            "label": "People in the SFMC delivery team I lead"
+          },
+          {
+            "value": "2",
+            "label": "Sectors on SFMC: regulated pharma and retail"
+          },
+          {
+            "value": "3",
+            "label": "Data sources fed into SFMC: data lake, APIs and FTP files"
+          },
+          {
+            "value": "SQL",
+            "label": "Segments built on SQL queries and data views"
+          },
+          {
+            "value": "E2E",
+            "label": "End-to-end testing of every development before go-live"
+          }
+        ],
+        "clientsTitle": "SFMC and Salesforce projects",
+        "clientsNote": "Names stay confidential. These are the companies and the scope of each Salesforce project.",
+        "clients": [
+          {
+            "sector": "Global pharmaceutical company",
+            "tag": "SFMC · Business integrator",
+            "scope": "Bridge between business users and developers: journeys, data automations, data flows from the data lake and APIs, and a team of 4."
+          },
+          {
+            "sector": "Retail company",
+            "tag": "SFMC · Consultant",
+            "scope": "Users and permissions, email templates, segmentation, FTP data automations, API sends and SQL data views."
+          },
+          {
+            "sector": "Retail company",
+            "tag": "Salesforce CRM to SAP C4C",
+            "scope": "Migration of customer data out of Salesforce CRM into SAP C4C, with Python and SQL data preparation."
+          }
+        ]
+      },
+      "experience": {
+        "title": "4+ years as a Salesforce Marketing Cloud consultant",
+        "summary": "I started on Salesforce Marketing Cloud in 2020 in retail, setting up the account, data automations and segmentation. Today I work as an SFMC business integrator in the pharmaceutical sector, leading a team of 4, coordinating the data flows from the data lake and APIs into SFMC and testing every development end to end. My SAP CX background helps whenever SFMC has to live next to SAP systems.",
+        "sectors": [
+          "Pharma (regulated environment)",
+          "Retail and e-commerce"
+        ],
+        "certifications": [
+          "Four SAP certifications in CRM and marketing (SAP Marketing Cloud, Emarsys, Sales Cloud, Customer Data Cloud)",
+          "Master's in Big Data and Analytics (Universitat Politècnica de València)"
+        ],
+        "tools": [
+          "SQL queries and data views",
+          "Journey Builder and Automation Studio",
+          "REST APIs for contacts and sends",
+          "FTP imports and exports",
+          "HTML and CSS email templates",
+          "Python for data preparation",
+          "Jira and Scrum"
+        ]
+      },
+      "talk": {
+        "title": "Need a Salesforce Marketing Cloud consultant?",
+        "body": "Tell me what's happening in your SFMC account: journeys to build, automations that fail, data that doesn't arrive or a team that needs support.",
+        "closing": "I'll reply with how I'd approach it, as a project or part time alongside your team."
+      }
+    },
+    "sapcx": {
+      "name": "SAP CX consulting",
+      "seoTitle": "SAP CX Consultant: Emarsys, Sales & Service Cloud (C4C)",
+      "metaDescription": "Freelance SAP CX consultant with 6+ years and 4 SAP certifications: Emarsys (SAP Engagement Cloud), Marketing Cloud, Sales and Service Cloud (C4C) and CDC.",
+      "eyebrow": "SAP CX consultant",
+      "audience": "Companies running SAP Customer Experience solutions",
+      "h1": "Freelance SAP CX consultant: Emarsys, Sales and Service Cloud (C4C) and Customer Data Cloud",
+      "intro": "I'm an SAP CX consultant with 6+ years and four SAP certifications across SAP Engagement Cloud (formerly SAP Emarsys), SAP Marketing Cloud, SAP Sales and Service Cloud (C4C) and SAP Customer Data Cloud. I've worked on around ten international projects as a functional and technical consultant: rollouts, integrations, data migrations and go-lives.",
+      "stats": [
+        {
+          "value": "+6",
+          "label": "Years in SAP CX"
+        },
+        {
+          "value": "4",
+          "label": "SAP certifications"
+        },
+        {
+          "value": "~10",
+          "label": "International projects"
+        }
+      ],
+      "problemTitle": "Problems I solve as an SAP CX consultant",
+      "problems": [
+        {
+          "title": "The CRM doesn't fit how you sell or serve",
+          "description": "Sales and service teams work around SAP C4C instead of with it. I adapt workflows, approvals, layouts and reports so the system follows your process."
+        },
+        {
+          "title": "Customer data spread across systems",
+          "description": "C4C, Customer Data Cloud, Emarsys and your e-commerce each hold a piece of the customer. I connect them through SAP CPI and APIs so everyone sees the same customer."
+        },
+        {
+          "title": "Duplicates and data you can't trust",
+          "description": "Duplicate accounts and messy migrations break reports and campaigns. I set up duplicate checks, clean the data and migrate it with tested loads."
+        },
+        {
+          "title": "A new country to roll out",
+          "description": "Every rollout brings new languages, roles and processes on a fixed date. I adapt the global template to each country and get it live on time."
+        },
+        {
+          "title": "Still on SAP Marketing Cloud",
+          "description": "SAP's marketing roadmap now runs through SAP Engagement Cloud (formerly Emarsys). I plan the move of contacts, campaigns and integrations."
+        },
+        {
+          "title": "Users who don't adopt the system",
+          "description": "A go-live nobody uses is a failed project. I write user guides, train key users and stay close during the first weeks after go-live."
+        }
+      ],
+      "capabilities": {
+        "eyebrow": "What I do",
+        "title": "Hands-on experience across the SAP CX stack",
+        "subtitle": "Functional and technical work in each module, from blueprint to go-live.",
+        "groups": [
+          {
+            "title": "SAP Engagement Cloud (Emarsys) and SAP Marketing Cloud",
+            "description": "Marketing campaigns, segmentation and the data behind them.",
+            "items": [
+              "Go-live of email campaigns: target groups, templates and execution rules",
+              "Email templates in HTML, CSS and JavaScript",
+              "Data loads and exports, OData and web service integrations, SQL on SAP HANA",
+              "Product web recommendations with SAP Commerce (Hybris)",
+              "Integrations with Facebook, Google Analytics and e-commerce",
+              "Product demos comparing SAP Marketing Cloud and Emarsys"
+            ]
+          },
+          {
+            "title": "SAP Sales and Service Cloud (C4C)",
+            "description": "Implementation and maintenance in international projects with subsidiaries worldwide.",
+            "items": [
+              "New rollouts in Europe",
+              "Workflows, approval processes, layouts, translations and reports",
+              "Roles, ticket categorization and returns process",
+              "Extensions in opportunities and sales quotes",
+              "Custom duplicate-check solution for accounts using the API, with 300+ unit tests",
+              "Go-live sessions and end-user training in Madrid and London"
+            ]
+          },
+          {
+            "title": "SAP Customer Data Cloud (CIAM)",
+            "description": "Customer identity and consent for B2C and B2B scenarios.",
+            "items": [
+              "Screen-sets: login, password reset, account update and deletion",
+              "REST API integration with SAP Commerce Cloud",
+              "Lite and full accounts, registration, email verification and webhooks",
+              "Data migration between environments for Spain, Portugal, France, Italy and Austria",
+              "ETL with JavaScript and AWS / RDS connectors"
+            ]
+          },
+          {
+            "title": "Data migration and integration",
+            "description": "Moving and connecting customer data without losing it on the way.",
+            "items": [
+              "Data migration from Salesforce to C4C",
+              "Data migration with the Data Workbench",
+              "CPI integration between C4C and Qualtrics",
+              "Integration analysis between C4C, Customer Data Cloud and Emarsys",
+              "SQL extractions and data preparation with Python"
+            ]
+          }
+        ]
+      },
+      "founder": {
+        "eyebrow": "Methodology",
+        "title": "How I work: four simple steps, from requirements to hypercare",
+        "subtitle": "An end-to-end implementation method aligned with the SAP Activate phases (Explore, Realize, Deploy, Run), run in Agile sprints with your team.",
+        "steps": [
+          {
+            "title": "1. Explore",
+            "pain": "\"We know what we want, but not how SAP does it\"",
+            "action": "Requirements workshops with business users, fit-gap analysis against the SAP standard, business blueprint and functional specifications.",
+            "result": "A clear scope: what's standard, what needs configuration and what needs extending."
+          },
+          {
+            "title": "2. Realize",
+            "pain": "\"The standard doesn't cover our process\"",
+            "action": "Configuration of workflows, roles and authorizations, layouts and campaigns, plus extensibility where the standard stops, in two-week Scrum sprints.",
+            "result": "A system built in small, reviewed increments."
+          },
+          {
+            "title": "3. Integrate and test",
+            "pain": "\"Will the data arrive, and will it work?\"",
+            "action": "Integrations through SAP CPI, OData and REST APIs, data migration, then unit testing, integration testing (SIT) and user acceptance testing (UAT).",
+            "result": "Integrations and data validated before go-live."
+          },
+          {
+            "title": "4. Deploy and run",
+            "pain": "\"What happens the day after go-live?\"",
+            "action": "Cutover, go-live sessions, key-user training and user guides, followed by hypercare and ongoing support.",
+            "result": "A team that uses the system from day one, with support behind it."
+          }
+        ]
+      },
+      "includedTitle": "What you can hire me for in SAP CX",
+      "included": [
+        "Functional and technical consulting in SAP CX modules",
+        "Emarsys / SAP Engagement Cloud campaigns and setup",
+        "SAP Marketing Cloud to Emarsys migration planning",
+        "C4C Sales and Service configuration, rollouts and extensions",
+        "Customer Data Cloud screen-sets, APIs and migrations",
+        "Data migration, testing, go-live and key-user training"
+      ],
+      "faq": [
+        {
+          "question": "What is SAP CX?",
+          "answer": "SAP Customer Experience is SAP's family of front-office solutions for marketing, sales, service, commerce and customer data. It includes SAP Engagement Cloud (formerly SAP Emarsys), SAP Sales and Service Cloud (C4C) and SAP Customer Data Cloud."
+        },
+        {
+          "question": "What is SAP Emarsys called now?",
+          "answer": "In February 2026, SAP renamed SAP Emarsys to SAP Engagement Cloud. SAP says the existing Emarsys functionality remains available within SAP Engagement Cloud."
+        },
+        {
+          "question": "What is SAP C4C?",
+          "answer": "SAP Cloud for Customer (C4C) is SAP's cloud CRM, now offered as SAP Sales Cloud and SAP Service Cloud. It covers accounts, opportunities, quotes, tickets and service processes."
+        },
+        {
+          "question": "What does an SAP C4C functional consultant do?",
+          "answer": "They translate how a company sells and serves its customers into SAP Sales and Service Cloud: gathering requirements, running the fit-gap analysis, configuring workflows, roles and layouts, defining integrations and data migration, testing, and training users through go-live."
+        },
+        {
+          "question": "Which methodology do you follow?",
+          "answer": "An end-to-end approach aligned with the SAP Activate phases: explore the requirements with a fit-gap analysis, realize the configuration in Agile sprints, integrate and test (unit, SIT and UAT), and deploy with cutover, go-live, key-user training and hypercare."
+        },
+        {
+          "question": "Can you help us move from SAP Marketing Cloud to Emarsys?",
+          "answer": "Yes. I've worked on go-lives in both, presented the two products side by side and analysed the integration between Emarsys, C4C and Customer Data Cloud, so I can plan the move of contacts, campaigns and integrations."
+        },
+        {
+          "question": "Which SAP certifications do you hold?",
+          "answer": "Four: SAP Marketing Cloud Implementation, SAP Customer Data Cloud (Development Associate), SAP Emarsys Customer Engagement Implementation and SAP Sales Cloud 2111."
+        },
+        {
+          "question": "Do you work freelance?",
+          "answer": "Yes, as an independent consultant, remotely from Spain, in English or Spanish. I can join a project team or work part time on support and evolutions."
+        }
+      ],
+      "logosTitle": "SAP CX modules and integrations I've worked with",
+      "casesTitle": "SAP CX integration cases: C4C, CPI, Qualtrics, Commerce and CDC",
+      "casesSubtitle": "Four anonymised SAP CX projects with the core CRM in the middle and the systems connected to it.",
+      "results": {
+        "eyebrow": "Results",
+        "title": "Track record as an SAP CX consultant",
+        "items": [
+          {
+            "value": "+6",
+            "label": "Years as an SAP CX consultant"
+          },
+          {
+            "value": "4",
+            "label": "SAP certifications"
+          },
+          {
+            "value": "4",
+            "label": "SAP CX modules: Emarsys, Marketing Cloud, C4C and Customer Data Cloud"
+          },
+          {
+            "value": "6",
+            "label": "Countries with rollouts, migrations or go-lives"
+          },
+          {
+            "value": "300+",
+            "label": "Unit tests defined on a single C4C delivery"
+          },
+          {
+            "value": "5",
+            "label": "People in the C4C team I led"
+          }
+        ],
+        "clientsTitle": "International SAP CX clients",
+        "clientsNote": "Names stay confidential. These are the companies and the SAP modules on each project.",
+        "clients": [
+          {
+            "sector": "International retailer",
+            "tag": "SAP C4C · Europe",
+            "scope": "C4C Sales and Service with subsidiaries worldwide: European rollouts, extensions and Data Workbench migration, leading a team of 5."
+          },
+          {
+            "sector": "European retail group",
+            "tag": "SAP Customer Data Cloud · 5 countries",
+            "scope": "Customer identity for e-commerce: Portugal rollout, screen-sets and data migration for five countries."
+          },
+          {
+            "sector": "Retail company",
+            "tag": "SAP C4C · Madrid and London",
+            "scope": "C4C implementation with migration from Salesforce, CPI integration with Qualtrics, go-lives and training."
+          },
+          {
+            "sector": "Legal services firm",
+            "tag": "C4C · CDC · Emarsys",
+            "scope": "Account configuration, a custom duplicate check through the API with 300+ unit tests, and integration analysis."
+          },
+          {
+            "sector": "Insurance company",
+            "tag": "SAP Marketing Cloud · Emarsys",
+            "scope": "SAP Marketing Cloud go-live and product demos comparing SAP Marketing Cloud and Emarsys."
+          },
+          {
+            "sector": "Energy company",
+            "tag": "SAP Marketing Cloud",
+            "scope": "Main point of contact between the client and SAP, OData integrations and SQL reporting on SAP HANA."
+          }
+        ]
+      },
+      "experience": {
+        "title": "6+ years as an SAP CX consultant",
+        "summary": "I've worked across the SAP CX stack since 2018 as a functional and technical consultant: SAP Marketing Cloud and Emarsys on the marketing side, SAP Sales and Service Cloud (C4C) as the core CRM, and SAP Customer Data Cloud for customer identity. Rollouts, integrations through CPI and APIs, data migrations and go-lives, with teams of up to 5 people.",
+        "sectors": [
+          "Retail and e-commerce",
+          "Insurance",
+          "Energy",
+          "Telecommunications",
+          "Legal services",
+          "Rollouts in Spain, Portugal, France, Italy, Austria and the UK"
+        ],
+        "certifications": [
+          "SAP Certified Technology Associate: SAP Marketing Cloud Implementation",
+          "SAP Certified Development Associate: SAP Customer Data Cloud",
+          "SAP Certified Technology Associate: SAP Emarsys Customer Engagement Implementation",
+          "SAP Certified Application Associate: SAP Sales Cloud 2111"
+        ],
+        "tools": [
+          "SAP BTP / Cloud Integration (CPI)",
+          "OData and REST APIs, webhooks",
+          "SQL on SAP HANA",
+          "JavaScript for CDC screen-sets and ETL",
+          "SAP Data Workbench",
+          "Python for data preparation",
+          "Jira, Scrum and ServiceNow"
+        ]
+      },
+      "talk": {
+        "title": "Need an SAP CX consultant?",
+        "body": "A C4C rollout, an Emarsys setup, the move from SAP Marketing Cloud or an integration through CPI: tell me about your project.",
+        "closing": "I'll reply with how I'd approach it, as a project or part time alongside your team."
+      },
+      "skills": {
+        "eyebrow": "Skills",
+        "title": "SAP CX roles, methodology and techniques",
+        "subtitle": "The roles I've held and the work I do, in the terms used in SAP project briefs and job descriptions.",
+        "groups": [
+          {
+            "title": "Roles",
+            "items": [
+              "SAP CX Functional Consultant",
+              "SAP C4C Consultant (Sales Cloud and Service Cloud)",
+              "SAP Emarsys Consultant",
+              "SAP Customer Data Cloud (CDC / CIAM) Consultant",
+              "SAP Marketing Cloud Consultant",
+              "SAP CRM Consultant",
+              "Techno-functional consultant",
+              "Team lead (3 to 5 people)"
+            ]
+          },
+          {
+            "title": "Methodology and delivery",
+            "items": [
+              "End-to-end implementation",
+              "SAP Activate",
+              "Requirements gathering",
+              "Fit-gap analysis",
+              "Business blueprint",
+              "Functional specifications",
+              "Agile / Scrum (Jira)",
+              "Unit testing, SIT and UAT",
+              "Cutover and go-live",
+              "Hypercare and support",
+              "International rollouts",
+              "Key-user training",
+              "Stakeholder management"
+            ]
+          },
+          {
+            "title": "Techniques and integration",
+            "items": [
+              "SAP Cloud Integration (CPI)",
+              "SAP BTP",
+              "OData and REST APIs",
+              "Webhooks",
+              "Data migration (Data Workbench)",
+              "Data cleansing and duplicate check",
+              "Workflows and approval processes",
+              "Roles and authorizations",
+              "Extensibility and custom fields",
+              "CDC screen-sets",
+              "Segmentation and target groups",
+              "SQL on SAP HANA",
+              "Python and JavaScript"
+            ]
+          }
+        ]
+      }
+    },
     "common": {
       "home": "Home",
       "servicesLabel": "Services",
@@ -302,6 +1242,9 @@
       "faqEyebrow": "FAQs",
       "faqTitle": "Frequently asked questions",
       "otherServices": "Other services",
+      "ctaSecondaryConsulting": "View experience",
+      "otherConsultingServices": "Other CRM and marketing automation services",
+      "consultingLabel": "CRM & marketing automation",
       "viewService": "View service",
       "founderEyebrow": "How we work together",
       "founderAction": "What I do",

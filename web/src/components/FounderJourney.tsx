@@ -26,7 +26,7 @@ export default function FounderJourney({ id }: { id: ServiceId }) {
       <div className="mx-auto w-full max-w-6xl px-6">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-sm font-medium uppercase tracking-wide text-accent">
-            {common("founderEyebrow")}
+            {t.has("eyebrow") ? t("eyebrow") : common("founderEyebrow")}
           </p>
           <h2 className="mt-2 font-display text-2xl font-medium tracking-tight text-ink sm:text-3xl">
             {t("title")}

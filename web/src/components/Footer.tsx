@@ -1,7 +1,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { serviceIds, servicePath } from "@/content/services";
+import { consultingServiceIds, contentServiceIds, servicePath } from "@/content/services";
 import Container from "./Container";
 import SocialLinks from "./SocialLinks";
 import { contactEmail } from "@/content/site";
@@ -18,7 +18,22 @@ export default function Footer() {
     <footer id="contact" className="mt-auto border-t border-line py-12">
       <Container className="flex flex-col items-center gap-6 text-center">
         <nav aria-label={services("common.servicesLabel")} className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-          {serviceIds.map((id) => (
+          {contentServiceIds.map((id) => (
+            <Link
+              key={id}
+              href={servicePath(id, locale)}
+              className="text-sm text-ink-soft transition-colors hover:text-accent"
+            >
+              {services(`${id}.name`)}
+            </Link>
+          ))}
+        </nav>
+        <nav
+          aria-label={services("common.consultingLabel")}
+          className="-mt-3 flex flex-wrap justify-center gap-x-6 gap-y-2"
+        >
+          <span className="text-sm font-medium text-ink">{services("common.consultingLabel")}:</span>
+          {consultingServiceIds.map((id) => (
             <Link
               key={id}
               href={servicePath(id, locale)}

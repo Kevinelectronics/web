@@ -20,8 +20,8 @@
   --color-accent-soft: var(--accent-soft);
   --color-line: var(--line);
 
-  --font-display: var(--font-fraunces);
-  --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-heading);
+  --font-sans: var(--font-body);
 }
 
 @media (prefers-color-scheme: dark) {

@@ -6,6 +6,11 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const cmsOrigin = process.env.NEXT_PUBLIC_STRAPI_URL ?? "http://localhost:1337";
 
+// React uses eval() in development only (to rebuild call stacks in the error
+// overlay); without this the dev overlay shows a CSP "1 issue" on every page.
+// Production never gets 'unsafe-eval'.
+const devEval = process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : "";
+
 // 'unsafe-inline' scripts stay allowed: Next's hydration payload and the GA
 // snippet are inline, and nonces would force every page to render dynamically
 // (losing the static/ISR cache). The origin allow-list still blocks loading
@@ -13,7 +18,7 @@ const cmsOrigin = process.env.NEXT_PUBLIC_STRAPI_URL ?? "http://localhost:1337";
 const contentSecurityPolicy = [
   "default-src 'self'",
   // youtube.com/iframe_api is injected by GA4 enhanced measurement (video tracking).
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.youtube.com https://vercel.live",
+  `script-src 'self' 'unsafe-inline'${devEval} https://www.googletagmanager.com https://www.youtube.com https://vercel.live`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://res.cloudinary.com https://*.google-analytics.com https://*.googletagmanager.com https://i.ytimg.com https://vercel.live https://vercel.com",
   "font-src 'self' data:",
