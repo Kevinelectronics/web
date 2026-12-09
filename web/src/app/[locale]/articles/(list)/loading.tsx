@@ -22,7 +22,7 @@ export default function ArticlesLoading() {
               key={i}
               className="flex gap-6 border-b border-line py-8 first:pt-0"
             >
-              <div className="hidden aspect-video w-56 shrink-0 animate-pulse rounded-lg bg-accent-soft sm:block" />
+              <div className="hidden aspect-video w-56 shrink-0 self-start animate-pulse rounded-lg bg-accent-soft sm:block" />
               <div className="min-w-0 flex-1">
                 <div className="h-3 w-24 animate-pulse rounded bg-accent-soft" />
                 <div className="mt-3 h-6 w-3/4 animate-pulse rounded bg-accent-soft" />
