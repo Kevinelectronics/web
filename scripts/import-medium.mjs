@@ -335,9 +335,10 @@ async function main() {
   };
 
   const res = await fetch(
+    // Strapi 5 publishes on write unless status=draft is passed.
     existingDocumentId
-      ? `${STRAPI_URL}/api/articles/${existingDocumentId}`
-      : `${STRAPI_URL}/api/articles`,
+      ? `${STRAPI_URL}/api/articles/${existingDocumentId}?status=draft`
+      : `${STRAPI_URL}/api/articles?status=draft`,
     {
       method: existingDocumentId ? "PUT" : "POST",
       headers: { "Content-Type": "application/json", ...authHeaders },

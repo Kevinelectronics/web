@@ -70,7 +70,8 @@ const tagIds = sourceRes.ok
   ? (await sourceRes.json()).data?.tags?.map((t) => t.id) ?? []
   : [];
 
-const res = await fetch(`${STRAPI_URL}/api/articles/${documentId}?locale=${locale}`, {
+// Strapi 5 publishes on write unless status=draft is passed.
+const res = await fetch(`${STRAPI_URL}/api/articles/${documentId}?locale=${locale}&status=draft`, {
   method: "PUT",
   headers: { "Content-Type": "application/json", ...authHeaders },
   body: JSON.stringify({

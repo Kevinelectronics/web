@@ -69,10 +69,11 @@ local secrets and are gitignored.
   `REVALIDATE_SECRET` env var in **both** Vercel and Render — if new posts
   stop showing up for a day, check that first. Don't lower the revalidate
   back to seconds.
-- **Render doesn't auto-deploy on git push** — no GitHub App is installed on
-  the (public) repo, so pushing to `main` does not trigger a CMS deploy by
-  itself. Trigger manually: `POST https://api.render.com/v1/services/<id>/deploys`
-  with the Render API key, or click "Manual Deploy" in the dashboard.
+- **Render now auto-deploys on git push** (seen 2026-11-21: commit `21b39fe`
+  deployed as "Auto-Deploy" with no manual trigger). Earlier it didn't, so if
+  a CMS change ever doesn't go live, check the Deploys tab and fall back to
+  "Manual Deploy" or `POST https://api.render.com/v1/services/<id>/deploys`.
+  Every push to `main` that touches `cms/` therefore redeploys the CMS.
 - **Vercel *does* auto-deploy on git push** (git integration is connected),
   but only builds successfully because Root Directory is set correctly — don't
   unset it.

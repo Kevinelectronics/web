@@ -78,7 +78,8 @@ for (const name of tagNames) {
   }
 }
 
-const res = await fetch(`${STRAPI_URL}/api/articles`, {
+// Strapi 5 publishes on create unless status=draft is passed.
+const res = await fetch(`${STRAPI_URL}/api/articles?status=draft`, {
   method: "POST",
   headers: { "Content-Type": "application/json", ...authHeaders },
   body: JSON.stringify({

@@ -1,3 +1,8 @@
 node_modules/
 imports/
 .env
+.youtube-token.json
+youtube-data/
+firecrawl-usage.log
+security-reports/
+.intrinio_mcp_token.json
