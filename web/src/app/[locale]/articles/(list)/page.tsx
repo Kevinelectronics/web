@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import Container from "@/components/Container";
 import ArticleCard from "@/components/ArticleCard";
 import { Link } from "@/i18n/navigation";
@@ -61,6 +61,8 @@ export default async function ArticlesPage({
 }) {
   const { locale } = await params;
   const { tag: activeTag } = await searchParams;
+  // Still dynamic (searchParams), but its CMS data comes from the data cache.
+  setRequestLocale(locale);
   const t = await getTranslations("articles");
   const [articles, tags] = await Promise.all([
     getArticlesFeaturedFirst(locale, activeTag),

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Montserrat, Open_Sans } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { siteUrl, googleAnalyticsId, socials, contactEmail } from "@/content/site";
@@ -72,6 +72,11 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) {
     notFound();
   }
+  // Without this next-intl reads the locale from request headers, which made
+  // every page dynamic: Vercel rendered each visit (Fluid CPU at 90% of the
+  // Hobby quota on 2026-12-09) instead of serving the cached HTML. Every
+  // page under [locale] must call it too, before any next-intl API.
+  setRequestLocale(locale);
 
   const t = await getTranslations({ locale, namespace: "hero" });
   const jsonLd = {

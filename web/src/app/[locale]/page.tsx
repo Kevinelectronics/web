@@ -13,6 +13,7 @@ import ContentPackages from "@/components/ContentPackages";
 import Talk from "@/components/Talk";
 import Faq from "@/components/Faq";
 import Journey from "@/components/Journey";
+import { setRequestLocale } from "next-intl/server";
 
 export async function generateMetadata({
   params,
@@ -28,7 +29,14 @@ export async function generateMetadata({
   };
 }
 
-export default function HomePage() {
+export default async function HomePage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+
   return (
     <>
       <Hero />

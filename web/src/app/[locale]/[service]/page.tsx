@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing, type Locale } from "@/i18n/routing";
 import { siteUrl } from "@/content/site";
 import {
@@ -107,6 +107,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 export default async function ServicePage({ params }: { params: Params }) {
   const { locale, service } = await params;
+  setRequestLocale(locale);
   const id = resolve(locale, service);
   if (!id) notFound();
 

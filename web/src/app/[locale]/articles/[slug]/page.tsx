@@ -3,7 +3,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import Image from "next/image";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import Container from "@/components/Container";
 import OutboundLinkParams from "@/components/OutboundLinkParams";
 import { Link } from "@/i18n/navigation";
@@ -91,12 +91,20 @@ export async function generateMetadata({
   };
 }
 
+// Empty list = nothing prerendered at build, but each article is rendered on
+// its first visit and then served from the ISR cache (revalidated daily, or
+// purged by the CMS through the "strapi" tag) instead of on every request.
+export async function generateStaticParams() {
+  return [];
+}
+
 export default async function ArticlePage({
   params,
 }: {
   params: Promise<{ locale: string; slug: string }>;
 }) {
   const { locale, slug } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations("articles");
   const nav = await getTranslations("nav");
   // No loading.tsx for this segment (the list's skeleton lives in the

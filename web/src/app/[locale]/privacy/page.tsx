@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Container from "@/components/Container";
+import { setRequestLocale } from "next-intl/server";
 import { contactEmail } from "@/content/site";
 
 type Params = Promise<{ locale: string }>;
@@ -118,6 +119,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 export default async function PrivacyPage({ params }: { params: Params }) {
   const { locale } = await params;
+  setRequestLocale(locale);
   const c = copyFor(locale);
 
   return (

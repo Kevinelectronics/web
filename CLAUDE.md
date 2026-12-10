@@ -81,6 +81,13 @@ local secrets and are gitignored.
   Lists now use `LIST_FIELDS` (~95 KB). If the article count grows a lot,
   re-check the list size stays well under 1.5 MB, and look for
   `items over 2MB can not be cached` in Vercel logs.
+- **Every layout/page under `[locale]` must call `setRequestLocale(locale)`**
+  (2026-12-10). Without it next-intl reads request headers and Next renders
+  the whole site dynamically on every visit (it did until then). With it,
+  home, landings and privacy are SSG and articles are ISR on first visit
+  (`generateStaticParams` returns `[]`); only `/articles` stays dynamic
+  because of `?tag=`. A new page that forgets the call makes itself (and
+  can make others) dynamic again: check the `next build` route table.
 - **Render now auto-deploys on git push** (seen 2026-11-21: commit `21b39fe`
   deployed as "Auto-Deploy" with no manual trigger). Earlier it didn't, so if
   a CMS change ever doesn't go live, check the Deploys tab and fall back to
