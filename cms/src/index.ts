@@ -41,15 +41,31 @@ async function grantPublicArticleReadAccess(strapi: Core.Strapi) {
   }
 }
 
-const REVALIDATED_MODELS = ["api::article.article", "api::tag.tag"];
-const WRITE_ACTIONS = [
-  "create",
-  "update",
-  "delete",
-  "publish",
-  "unpublish",
-  "discardDraft",
-];
+// Only actions that change what the public site shows. Each purge drops the
+// site's whole CMS cache, so every page re-queries Strapi (and Neon) on its
+// next visit. Articles use draft & publish: saving a draft, the Medium import
+// script and push-translation create/update drafts that nobody sees yet, so
+// they must not purge — the purge happens when the draft is published.
+// Tags have no draft state, but a brand-new tag isn't on any published
+// article until that article is published, so only rename/delete count.
+const REVALIDATING_ACTIONS: Record<string, string[]> = {
+  "api::article.article": ["publish", "unpublish", "delete"],
+  "api::tag.tag": ["update", "delete"],
+};
+
+function changesPublicSite(context: { uid: string; action: string; params?: unknown }) {
+  if (REVALIDATING_ACTIONS[context.uid]?.includes(context.action)) return true;
+  // REST writes with `?status=published` (publish-article.mjs and other
+  // scripts) publish inside the document service's own update/create, which
+  // calls its internal publish() and never passes through this middleware
+  // as a "publish" action — so catch them here.
+  const status = (context.params as { status?: string } | undefined)?.status;
+  return (
+    context.uid === "api::article.article" &&
+    (context.action === "update" || context.action === "create") &&
+    status === "published"
+  );
+}
 
 /**
  * The site caches CMS responses for a day (so bot traffic doesn't keep the
@@ -83,10 +99,7 @@ function registerSiteRevalidation(strapi: Core.Strapi) {
 
   strapi.documents.use(async (context, next) => {
     const result = await next();
-    if (
-      REVALIDATED_MODELS.includes(context.uid) &&
-      WRITE_ACTIONS.includes(context.action)
-    ) {
+    if (changesPublicSite(context)) {
       revalidateSite();
     }
     return result;

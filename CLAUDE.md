@@ -65,10 +65,22 @@ local secrets and are gitignored.
   (`cms/config/database.ts`) and caching CMS fetches for 24h under the
   `strapi` tag (`web/src/lib/strapi.ts`). Freshness comes from on-demand
   revalidation instead: a document-service middleware in `cms/src/index.ts`
-  POSTs to `/api/revalidate` on any article/tag write. Needs the same
+  POSTs to `/api/revalidate` when an article is published, unpublished or
+  deleted (also REST writes with `?status=published`) and when a tag is
+  renamed/deleted — **not** on draft saves or imports, since every purge
+  re-fetches everything. Needs the same
   `REVALIDATE_SECRET` env var in **both** Vercel and Render — if new posts
   stop showing up for a day, check that first. Don't lower the revalidate
   back to seconds.
+- **Never request `content` in list queries** (2026-12-10). Neon Free has a
+  5 GB/month network transfer cap (hit 80% by 2026-12-09) and Vercel Hobby
+  4 h of Fluid Active CPU (90%). Cause: `getArticles` returned every article
+  body, ~2 MB per locale, which is over the Next.js data cache's 2 MB
+  per-entry limit (stored base64, +33%) — so it was silently never cached and
+  each `/articles` visit (dynamic, `searchParams`) pulled ~4 MB from Neon.
+  Lists now use `LIST_FIELDS` (~95 KB). If the article count grows a lot,
+  re-check the list size stays well under 1.5 MB, and look for
+  `items over 2MB can not be cached` in Vercel logs.
 - **Render now auto-deploys on git push** (seen 2026-11-21: commit `21b39fe`
   deployed as "Auto-Deploy" with no manual trigger). Earlier it didn't, so if
   a CMS change ever doesn't go live, check the Deploys tab and fall back to

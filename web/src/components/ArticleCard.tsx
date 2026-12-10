@@ -1,10 +1,10 @@
 import Image from "next/image";
 import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import type { Article } from "@/lib/strapi";
+import type { ArticleSummary } from "@/lib/strapi";
 import { strapiImageUrl } from "@/lib/strapi";
 
-export default function ArticleCard({ article }: { article: Article }) {
+export default function ArticleCard({ article }: { article: ArticleSummary }) {
   const t = useTranslations("articles");
   const locale = useLocale();
   const date = new Date(article.publishedAt).toLocaleDateString(locale, {

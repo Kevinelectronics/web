@@ -29,6 +29,9 @@ export type Article = {
   locale: string;
 };
 
+/** What listings (cards, related, sitemap) get: everything but the body. */
+export type ArticleSummary = Omit<Article, "content">;
+
 type StrapiListResponse<T> = {
   data: T[];
 };
@@ -66,6 +69,24 @@ async function strapiFetch<T>(path: string): Promise<T> {
   return res.json() as Promise<T>;
 }
 
+// Only the fields the site renders. Strapi otherwise returns every image
+// format and every tag column, which on a single article is noise but adds up.
+const POPULATE_SLIM =
+  "populate[coverImage][fields][0]=url&populate[coverImage][fields][1]=alternativeText" +
+  "&populate[coverImage][fields][2]=width&populate[coverImage][fields][3]=height" +
+  "&populate[tags][fields][0]=name&populate[tags][fields][1]=slug";
+
+// Listings never show the article body, and asking for it was the single
+// biggest cost on the free tiers: with ~90 articles per locale the full list
+// weighed ~2 MB, which is over the Next.js data cache's 2 MB per-entry limit
+// (bodies are stored base64, +33%). So it was never cached — every visit to
+// /articles, the sitemap and related-article lookups re-queried Strapi,
+// burning Neon's 5 GB/month network transfer (80% by 2026-12-09) and Vercel
+// CPU. Without `content` the same list is ~95 KB. Keep `content` out of here.
+const LIST_FIELDS =
+  "fields[0]=title&fields[1]=slug&fields[2]=excerpt&fields[3]=sourceUrl" +
+  `&fields[4]=featured&fields[5]=publishedAt&fields[6]=locale&${POPULATE_SLIM}`;
+
 export function strapiImageUrl(url: string): string {
   if (url.startsWith("http")) return url;
   return `${strapiUrl}${url}`;
@@ -74,7 +95,7 @@ export function strapiImageUrl(url: string): string {
 export async function getArticles(
   locale: string,
   tagSlug?: string,
-): Promise<Article[]> {
+): Promise<ArticleSummary[]> {
   try {
     const tagFilter = tagSlug
       ? `&filters[tags][slug][$eq]=${encodeURIComponent(tagSlug)}`
@@ -82,8 +103,8 @@ export async function getArticles(
     // Strapi defaults to 25 results per page — without an explicit limit,
     // any locale with more than 25 published articles silently loses the
     // rest from the listing page and the sitemap.
-    const json = await strapiFetch<StrapiListResponse<Article>>(
-      `/articles?locale=${encodeURIComponent(locale)}&sort=publishedAt:desc&populate=coverImage,tags&status=published&pagination[limit]=200${tagFilter}`,
+    const json = await strapiFetch<StrapiListResponse<ArticleSummary>>(
+      `/articles?locale=${encodeURIComponent(locale)}&sort=publishedAt:desc&${LIST_FIELDS}&status=published&pagination[limit]=200${tagFilter}`,
     );
     return json.data;
   } catch {
@@ -95,13 +116,13 @@ export async function getFeaturedArticles(
   locale: string,
   limit = 3,
   tagSlug?: string,
-): Promise<Article[]> {
+): Promise<ArticleSummary[]> {
   try {
     const tagFilter = tagSlug
       ? `&filters[tags][slug][$eq]=${encodeURIComponent(tagSlug)}`
       : "";
-    const json = await strapiFetch<StrapiListResponse<Article>>(
-      `/articles?locale=${encodeURIComponent(locale)}&filters[featured][$eq]=true&sort=publishedAt:desc&populate=coverImage,tags&status=published&pagination[limit]=${limit}${tagFilter}`,
+    const json = await strapiFetch<StrapiListResponse<ArticleSummary>>(
+      `/articles?locale=${encodeURIComponent(locale)}&filters[featured][$eq]=true&sort=publishedAt:desc&${LIST_FIELDS}&status=published&pagination[limit]=${limit}${tagFilter}`,
     );
     return json.data;
   } catch {
@@ -117,7 +138,7 @@ export async function getFeaturedArticles(
 export async function getArticlesFeaturedFirst(
   locale: string,
   tagSlug?: string,
-): Promise<Article[]> {
+): Promise<ArticleSummary[]> {
   const [featured, all] = await Promise.all([
     getFeaturedArticles(locale, 5, tagSlug),
     getArticles(locale, tagSlug),
@@ -140,7 +161,7 @@ export const getArticleBySlug = cache(async function getArticleBySlug(
   locale: string,
 ): Promise<Article | null> {
   const json = await strapiFetch<StrapiListResponse<Article>>(
-    `/articles?locale=${encodeURIComponent(locale)}&filters[slug][$eq]=${encodeURIComponent(slug)}&populate=coverImage,tags&status=published`,
+    `/articles?locale=${encodeURIComponent(locale)}&filters[slug][$eq]=${encodeURIComponent(slug)}&${POPULATE_SLIM}&status=published`,
   );
   return json.data[0] ?? null;
 });
@@ -234,8 +255,8 @@ export async function getRelatedArticles(
   tags: Tag[] | undefined,
   excludeId: number,
   limit = 3,
-): Promise<Article[]> {
-  const byTag = new Map<number, Article>();
+): Promise<ArticleSummary[]> {
+  const byTag = new Map<number, ArticleSummary>();
   for (const tag of tags ?? []) {
     if (byTag.size >= limit) break;
     const articles = await getArticles(locale, tag.slug);
