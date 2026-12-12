@@ -16,14 +16,15 @@ export default function ArticleCard({ article }: { article: ArticleSummary }) {
   return (
     <Link
       href={`/articles/${article.slug}`}
-      className="group flex gap-6 border-b border-line py-8 first:pt-0"
+      className="group flex flex-col gap-4 border-b border-line py-8 first:pt-0 sm:flex-row sm:gap-6"
     >
       {article.coverImage && (
-        <div className="relative hidden aspect-video w-56 shrink-0 self-start overflow-hidden rounded-lg bg-accent-soft sm:block">
+        <div className="relative aspect-video w-full shrink-0 self-start overflow-hidden rounded-lg bg-accent-soft sm:w-56">
           <Image
             src={strapiImageUrl(article.coverImage.url)}
             alt={article.coverImage.alternativeText ?? article.title}
             fill
+            sizes="(min-width: 640px) 224px, 100vw"
             className="object-cover"
           />
         </div>
