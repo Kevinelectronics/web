@@ -8,6 +8,7 @@ import Container from "@/components/Container";
 import OutboundLinkParams from "@/components/OutboundLinkParams";
 import { Link } from "@/i18n/navigation";
 import {
+  articleDate,
   findArticleElsewhere,
   getArticleBySlug,
   getArticleTranslation,
@@ -83,7 +84,8 @@ export async function generateMetadata({
       type: "article",
       title: article.title,
       description,
-      publishedTime: article.publishedAt,
+      publishedTime: articleDate(article),
+      modifiedTime: article.publishedAt,
       images: article.coverImage
         ? [strapiImageUrl(article.coverImage.url)]
         : undefined,
@@ -123,11 +125,15 @@ export default async function ArticlePage({
   const description = buildMetaDescription(article.excerpt, article.content);
   const faqs = extractFaqs(article.content);
 
-  const date = new Date(article.publishedAt).toLocaleDateString(locale, {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
+  const dateFormat = { year: "numeric", month: "long", day: "numeric" } as const;
+  const firstPublished = articleDate(article);
+  const date = new Date(firstPublished).toLocaleDateString(locale, dateFormat);
+  // Republished at least a day after it first went live: say so, matching the
+  // JSON-LD dateModified, so readers and Google see both dates consistently.
+  const updated =
+    Date.parse(article.publishedAt) - Date.parse(firstPublished) > 86_400_000
+      ? new Date(article.publishedAt).toLocaleDateString(locale, dateFormat)
+      : null;
 
   const articleUrl = `${siteUrl}/${locale}/articles/${slug}`;
   const breadcrumbJsonLd = {
@@ -158,7 +164,7 @@ export default async function ArticlePage({
         image: article.coverImage
           ? [strapiImageUrl(article.coverImage.url)]
           : undefined,
-        datePublished: article.publishedAt,
+        datePublished: articleDate(article),
         dateModified: article.publishedAt,
         mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
         author: {
@@ -211,9 +217,15 @@ export default async function ArticlePage({
           ← {t("back")}
         </Link>
 
-        <time className="mt-6 block text-xs uppercase tracking-wide text-ink-soft">
-          {date}
-        </time>
+        <p className="mt-6 text-xs uppercase tracking-wide text-ink-soft">
+          <time dateTime={firstPublished}>{date}</time>
+          {updated && (
+            <>
+              {" · "}
+              {t("updatedOn")} <time dateTime={article.publishedAt}>{updated}</time>
+            </>
+          )}
+        </p>
         <h1 className="mt-2 font-display text-3xl font-medium tracking-tight text-ink sm:text-4xl">
           {article.title}
         </h1>

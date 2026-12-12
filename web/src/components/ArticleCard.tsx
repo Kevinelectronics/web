@@ -2,12 +2,12 @@ import Image from "next/image";
 import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { ArticleSummary } from "@/lib/strapi";
-import { strapiImageUrl } from "@/lib/strapi";
+import { articleDate, strapiImageUrl } from "@/lib/strapi";
 
 export default function ArticleCard({ article }: { article: ArticleSummary }) {
   const t = useTranslations("articles");
   const locale = useLocale();
-  const date = new Date(article.publishedAt).toLocaleDateString(locale, {
+  const date = new Date(articleDate(article)).toLocaleDateString(locale, {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -30,7 +30,7 @@ export default function ArticleCard({ article }: { article: ArticleSummary }) {
       )}
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-2">
-          <time className="text-xs uppercase tracking-wide text-ink-soft">
+          <time dateTime={articleDate(article)} className="text-xs uppercase tracking-wide text-ink-soft">
             {date}
           </time>
           {article.featured && (

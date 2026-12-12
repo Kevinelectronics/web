@@ -25,7 +25,10 @@ export type Article = {
   sourceUrl?: string | null;
   tags?: Tag[];
   featured?: boolean;
+  /** Last publish: Strapi resets it every time an article is republished. */
   publishedAt: string;
+  /** Original publication date, kept across republishes (cms/src/first-published.ts). */
+  firstPublishedAt?: string | null;
   locale: string;
 };
 
@@ -85,7 +88,12 @@ const POPULATE_SLIM =
 // CPU. Without `content` the same list is ~95 KB. Keep `content` out of here.
 const LIST_FIELDS =
   "fields[0]=title&fields[1]=slug&fields[2]=excerpt&fields[3]=sourceUrl" +
-  `&fields[4]=featured&fields[5]=publishedAt&fields[6]=locale&${POPULATE_SLIM}`;
+  `&fields[4]=featured&fields[5]=publishedAt&fields[6]=locale&fields[7]=firstPublishedAt&${POPULATE_SLIM}`;
+
+/** The date shown on the site: when the article first went live. */
+export function articleDate(article: Pick<Article, "publishedAt" | "firstPublishedAt">): string {
+  return article.firstPublishedAt ?? article.publishedAt;
+}
 
 export function strapiImageUrl(url: string): string {
   if (url.startsWith("http")) return url;
@@ -104,7 +112,7 @@ export async function getArticles(
     // any locale with more than 25 published articles silently loses the
     // rest from the listing page and the sitemap.
     const json = await strapiFetch<StrapiListResponse<ArticleSummary>>(
-      `/articles?locale=${encodeURIComponent(locale)}&sort=publishedAt:desc&${LIST_FIELDS}&status=published&pagination[limit]=200${tagFilter}`,
+      `/articles?locale=${encodeURIComponent(locale)}&sort[0]=firstPublishedAt:desc&sort[1]=publishedAt:desc&${LIST_FIELDS}&status=published&pagination[limit]=200${tagFilter}`,
     );
     return json.data;
   } catch {
@@ -122,7 +130,7 @@ export async function getFeaturedArticles(
       ? `&filters[tags][slug][$eq]=${encodeURIComponent(tagSlug)}`
       : "";
     const json = await strapiFetch<StrapiListResponse<ArticleSummary>>(
-      `/articles?locale=${encodeURIComponent(locale)}&filters[featured][$eq]=true&sort=publishedAt:desc&${LIST_FIELDS}&status=published&pagination[limit]=${limit}${tagFilter}`,
+      `/articles?locale=${encodeURIComponent(locale)}&filters[featured][$eq]=true&sort[0]=firstPublishedAt:desc&sort[1]=publishedAt:desc&${LIST_FIELDS}&status=published&pagination[limit]=${limit}${tagFilter}`,
     );
     return json.data;
   } catch {
