@@ -79,6 +79,15 @@
       "default": false,
       "required": false
     },
+    "firstPublishedAt": {
+      "type": "datetime",
+      "required": false,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
     "scheduledPublishAt": {
       "type": "datetime",
       "required": false,

@@ -88,6 +88,14 @@ local secrets and are gitignored.
   (`generateStaticParams` returns `[]`); only `/articles` stays dynamic
   because of `?tag=`. A new page that forgets the call makes itself (and
   can make others) dynamic again: check the `next build` route table.
+- **The site shows `firstPublishedAt`, not `publishedAt`** (2026-12-12).
+  Strapi resets `publishedAt` on every republish, so edited articles looked
+  "new" and jumped to the top. `cms/src/first-published.ts` sets the localized
+  `firstPublishedAt` once per locale (on the draft row too, since publishing
+  copies the draft) and backfilled old articles on first boot with a
+  heuristic (bulk republish or >8 days after creation → `createdAt`). Wrong
+  date on an old article? Edit the field in the admin. The web sorts by it,
+  so a CMS without the field makes the article lists fail: deploy CMS first.
 - **Render now auto-deploys on git push** (seen 2026-11-21: commit `21b39fe`
   deployed as "Auto-Deploy" with no manual trigger). Earlier it didn't, so if
   a CMS change ever doesn't go live, check the Deploys tab and fall back to
