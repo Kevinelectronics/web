@@ -4,6 +4,7 @@ import {
   startScheduledPublishing,
 } from "./scheduled-publish";
 import { initFirstPublished, registerFirstPublishedMiddleware } from "./first-published";
+import { registerXPostMiddleware } from "./x-post";
 
 /**
  * Grants the public role read-only access to published articles and tags,
@@ -112,6 +113,7 @@ export default {
     registerSiteRevalidation(strapi);
     registerScheduledPublishMiddleware(strapi);
     registerFirstPublishedMiddleware(strapi);
+    registerXPostMiddleware(strapi);
   },
 
   async bootstrap({ strapi }: { strapi: Core.Strapi }) {

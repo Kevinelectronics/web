@@ -170,6 +170,32 @@ originals on kevinmeneses.com first and use Medium's own "Import a story"
 feature (which sets Medium's canonical back to the original) — not something
 this pipeline does today.
 
+### Auto-post to X on publish (Buffer)
+
+`cms/src/x-post/` posts every newly published article to X once, through
+Buffer's API (free plan, X included). A document-service middleware waits
+60 s after a publish, then queues one post per document (`en` if published,
+else `es`) in Buffer for 10 min later, and stamps `xPostedAt` on every row
+(draft too) so republishing never posts again. Only articles first published
+after `X_POST_SINCE` (default: CMS boot) count, so old ones are never posted.
+
+- Text: the `xPost` field if set (hand-written in English, through the
+  humanizer, `{url}` marks the link; set it with
+  `node scripts/set-x-post.mjs <documentId> <file|text>` or in the admin).
+  Otherwise a template (`compose.ts`). Comparisons/listicles ("vs",
+  "alternatives", "N best") mention up to 4 vendors: the numbered headings
+  ("### 1. Decodo"), matched to the site each links, and the handle that
+  vendor's homepage links. A handle that doesn't look like the vendor's name
+  is ignored; add missing ones to `HANDLE_OVERRIDES`, and clients'
+  competitors Kevin doesn't want tagged to `NEVER_TAG`.
+- Preview without sending: `cd cms && node scripts/x-post-preview.mjs [slug...]`.
+- Render env: `X_POST_MODE` (`off` default / `dry` logs only / `live`),
+  `BUFFER_API_KEY`, `BUFFER_X_CHANNEL_ID` (from `node scripts/buffer-channels.mjs`),
+  optional `X_POST_SINCE`, `X_POST_DELAY_MIN`. Logs are tagged `[x-post]`.
+- Why Buffer and not the X API or Zernio: since 2026 X API is pay-per-use and
+  a post with a link costs $0.20; Zernio passes that through. Buffer Free
+  allows 10 queued posts per channel at a time (they refill as they go out).
+
 ### Contact form → Strapi `Lead`
 
 `web/src/components/ContactForm.tsx` posts to `POST /api/leads`. The `Lead`

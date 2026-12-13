@@ -96,6 +96,25 @@
           "localized": false
         }
       }
+    },
+    "xPost": {
+      "type": "text",
+      "maxLength": 1000,
+      "required": false,
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "xPostedAt": {
+      "type": "datetime",
+      "required": false,
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
     }
   }
 }
