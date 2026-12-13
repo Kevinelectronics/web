@@ -16,12 +16,13 @@ import {
   isSyndicatedCopy,
   strapiImageUrl,
 } from "@/lib/strapi";
-import { routing } from "@/i18n/routing";
+import { routing, type Locale } from "@/i18n/routing";
 import { buildMetaDescription, extractFaqs, jsonLdHtml } from "@/lib/seo";
 import { siteUrl, socials } from "@/content/site";
 import MarkdownParagraph from "@/components/MarkdownParagraph";
 import MarkdownLink from "@/components/MarkdownLink";
 import MarkdownImage from "@/components/MarkdownImage";
+import ArticleServiceBox from "@/components/ArticleServiceBox";
 
 /**
  * hreflang map for an article: this locale plus every published translation
@@ -292,6 +293,8 @@ export default async function ArticlePage({
             </ReactMarkdown>
           </div>
         </OutboundLinkParams>
+
+        <ArticleServiceBox title={article.title} locale={locale as Locale} />
 
         {relatedArticles.length > 0 && (
           <div className="mt-16 border-t border-line pt-10">

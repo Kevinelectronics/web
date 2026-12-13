@@ -69,6 +69,13 @@ export default function ClickTracking() {
         return;
       }
 
+      // End-of-article box linking to a service page (ArticleServiceBox).
+      if (anchor.dataset.serviceCta) {
+        // trackEvent already adds page_path: the article the click came from.
+        trackEvent("service_cta_click", { service: anchor.dataset.serviceCta });
+        return;
+      }
+
       const network = PROFILES.get(normalize(href));
       if (network) {
         trackEvent("social_click", { social_network: network });

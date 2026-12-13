@@ -1,20 +1,46 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Container from "@/components/Container";
 import ArticleCard from "@/components/ArticleCard";
 import { Link } from "@/i18n/navigation";
 import { getArticlesFeaturedFirst, getTags } from "@/lib/strapi";
 
+/**
+ * Cards per page. Rendering all ~95 at once made the list the heaviest page
+ * on the site (690 KB of HTML, mobile Lighthouse 56, LCP ~6 s).
+ */
+const PAGE_SIZE = 24;
+
+type SearchParams = { tag?: string; page?: string };
+
+/** "2" → 2. Missing → 1. Anything else ("0", "abc", "1.5") → null (404). */
+function parsePage(raw: string | undefined): number | null {
+  if (raw === undefined) return 1;
+  return /^[1-9]\d*$/.test(raw) ? Number(raw) : null;
+}
+
+/** Path for a page of the list, keeping the active tag. Page 1 has no ?page. */
+function listHref(page: number, tag?: string): string {
+  const query = new URLSearchParams();
+  if (tag) query.set("tag", tag);
+  if (page > 1) query.set("page", String(page));
+  const qs = query.toString();
+  return `/articles${qs ? `?${qs}` : ""}`;
+}
+
 export async function generateMetadata({
   params,
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ tag?: string }>;
+  searchParams: Promise<SearchParams>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const { tag } = await searchParams;
+  const { tag, page: rawPage } = await searchParams;
+  const page = parsePage(rawPage) ?? 1;
   const t = await getTranslations({ locale, namespace: "articles" });
+  const pageSuffix = page > 1 ? ` — ${t("pageTitle", { page })}` : "";
 
   // Tag-filtered views are faceted navigation over the same articles, not
   // unique content of their own — give them their own title/description for
@@ -24,10 +50,12 @@ export async function generateMetadata({
     const tags = await getTags(locale);
     const tagName = tags.find((tagItem) => tagItem.slug === tag)?.name ?? tag;
 
+    const tagTitle = `${tagName} — ${t("title")}${pageSuffix}`;
     return {
-      title: `${tagName} — ${t("title")}`,
+      title: tagTitle,
       description: t("tagMetaDescription", { tag: tagName }),
-      alternates: { canonical: `/${locale}/articles?tag=${tag}` },
+      openGraph: { title: tagTitle, description: t("tagMetaDescription", { tag: tagName }) },
+      alternates: { canonical: `/${locale}${listHref(page, tag)}` },
       robots: { index: false, follow: true },
     };
   }
@@ -36,17 +64,27 @@ export async function generateMetadata({
   // getArticles/getTags) — noindex the list for a locale with nothing to
   // show yet rather than let a near-empty page sit in the index.
   const articles = await getArticlesFeaturedFirst(locale);
+  const title = `${t("title")}${pageSuffix}`;
 
   return {
-    title: t("title"),
+    title,
     description: t("metaDescription"),
+    // Without this the list inherited the home page's og:title.
+    openGraph: { title, description: t("metaDescription") },
     alternates: {
-      canonical: `/${locale}/articles`,
-      languages: {
-        es: "/es/articles",
-        en: "/en/articles",
-        "x-default": "/es/articles",
-      },
+      // Each page of the list is its own canonical (Google's guidance for
+      // pagination). Only page 1 has hreflang: the locales have different
+      // article counts, so page 3 in Spanish isn't page 3 in English.
+      canonical: `/${locale}${listHref(page)}`,
+      ...(page === 1
+        ? {
+            languages: {
+              es: "/es/articles",
+              en: "/en/articles",
+              "x-default": "/en/articles",
+            },
+          }
+        : {}),
     },
     ...(articles.length === 0 ? { robots: { index: false, follow: true } } : {}),
   };
@@ -57,10 +95,10 @@ export default async function ArticlesPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ tag?: string }>;
+  searchParams: Promise<SearchParams>;
 }) {
   const { locale } = await params;
-  const { tag: activeTag } = await searchParams;
+  const { tag: activeTag, page: rawPage } = await searchParams;
   // Still dynamic (searchParams), but its CMS data comes from the data cache.
   setRequestLocale(locale);
   const t = await getTranslations("articles");
@@ -68,6 +106,11 @@ export default async function ArticlesPage({
     getArticlesFeaturedFirst(locale, activeTag),
     getTags(locale),
   ]);
+
+  const page = parsePage(rawPage);
+  const totalPages = Math.max(1, Math.ceil(articles.length / PAGE_SIZE));
+  if (page === null || page > totalPages) notFound();
+  const pageArticles = articles.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   return (
     <section className="py-16 sm:py-24">
@@ -123,11 +166,36 @@ export default async function ArticlesPage({
               </p>
             </div>
           ) : (
-            articles.map((article) => (
+            pageArticles.map((article) => (
               <ArticleCard key={article.id} article={article} />
             ))
           )}
         </div>
+
+        {totalPages > 1 && (
+          // Plain links, not a "load more" button: crawlers follow them to
+          // reach every article from the list.
+          <nav
+            aria-label={t("pageOf", { page, total: totalPages })}
+            className="mt-10 flex items-center justify-between gap-4 text-sm font-medium"
+          >
+            {page > 1 ? (
+              <Link href={listHref(page - 1, activeTag)} rel="prev" className="text-accent hover:underline">
+                ← {t("pagePrev")}
+              </Link>
+            ) : (
+              <span />
+            )}
+            <span className="text-ink-soft">{t("pageOf", { page, total: totalPages })}</span>
+            {page < totalPages ? (
+              <Link href={listHref(page + 1, activeTag)} rel="next" className="text-accent hover:underline">
+                {t("pageNext")} →
+              </Link>
+            ) : (
+              <span />
+            )}
+          </nav>
+        )}
       </Container>
     </section>
   );

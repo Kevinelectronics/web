@@ -89,7 +89,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       languages: {
         es: `/es/${serviceSlugs[id].es}`,
         en: `/en/${serviceSlugs[id].en}`,
-        "x-default": `/es/${serviceSlugs[id].es}`,
+        "x-default": `/en/${serviceSlugs[id].en}`,
       },
     },
     openGraph: {

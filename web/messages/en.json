@@ -2277,7 +2277,25 @@
     "originallyPublishedOn": "Originally published on",
     "allTags": "All",
     "featured": "Featured",
-    "related": "Related articles"
+    "related": "Related articles",
+    "pagePrev": "Newer articles",
+    "pageNext": "Older articles",
+    "pageOf": "Page {page} of {total}",
+    "pageTitle": "Page {page}",
+    "serviceBox": {
+      "comparisons": {
+        "eyebrow": "Need a page like this for your product?",
+        "title": "I write comparison pages for SaaS and API companies",
+        "body": "I tested every tool in this article myself and checked each pricing page the day I wrote it. I can do the same for your product: X vs Y pages, alternatives pages and best-of lists that rank on Google and show up in AI answers.",
+        "cta": "See comparison pages"
+      },
+      "technical": {
+        "eyebrow": "Want a tutorial like this for your API?",
+        "title": "I write technical content for API and AI companies",
+        "body": "SEO articles and tutorials with code I run before publishing. A good one keeps sending developers to your docs for months.",
+        "cta": "See technical writing services"
+      }
+    }
   },
   "footer": {
     "rights": "All rights reserved.",

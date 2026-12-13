@@ -24,7 +24,7 @@ export async function generateMetadata({
   return {
     alternates: {
       canonical: `/${locale}`,
-      languages: { es: "/es", en: "/en", "x-default": "/es" },
+      languages: { es: "/es", en: "/en", "x-default": "/en" },
     },
   };
 }

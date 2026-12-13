@@ -2277,7 +2277,25 @@
     "originallyPublishedOn": "Publicado originalmente en",
     "allTags": "Todos",
     "featured": "Destacado",
-    "related": "Artículos relacionados"
+    "related": "Artículos relacionados",
+    "pagePrev": "Artículos más recientes",
+    "pageNext": "Artículos anteriores",
+    "pageOf": "Página {page} de {total}",
+    "pageTitle": "Página {page}",
+    "serviceBox": {
+      "comparisons": {
+        "eyebrow": "¿Quieres una página así para tu producto?",
+        "title": "Escribo comparativas para empresas SaaS y de APIs",
+        "body": "Probé yo mismo cada herramienta de este artículo y revisé sus precios el día que lo escribí. Puedo hacer lo mismo con tu producto: páginas X vs Y, de alternativas y listas de las mejores herramientas que posicionan en Google y aparecen en las respuestas de la IA.",
+        "cta": "Ver comparativas"
+      },
+      "technical": {
+        "eyebrow": "¿Quieres un tutorial así para tu API?",
+        "title": "Escribo contenido técnico para empresas de APIs e IA",
+        "body": "Artículos SEO y tutoriales con código que ejecuto antes de publicar. Uno bueno sigue llevando desarrolladores a tu documentación durante meses.",
+        "cta": "Ver redacción técnica"
+      }
+    }
   },
   "footer": {
     "rights": "Todos los derechos reservados.",

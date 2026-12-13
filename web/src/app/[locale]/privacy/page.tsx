@@ -112,7 +112,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     description: c.description,
     alternates: {
       canonical: `/${locale}/privacy`,
-      languages: { es: "/es/privacy", en: "/en/privacy", "x-default": "/es/privacy" },
+      languages: { es: "/es/privacy", en: "/en/privacy", "x-default": "/en/privacy" },
     },
   };
 }
