@@ -66,6 +66,7 @@ export async function generateMetadata({
   const syndicated = isSyndicatedCopy(article, locale);
   const canonical = syndicated ? article.sourceUrl! : `/${locale}/articles/${slug}`;
   const description = buildMetaDescription(article.excerpt, article.content);
+  const cover = article.coverImage ? [strapiImageUrl(article.coverImage.url)] : undefined;
 
   return {
     // `absolute` skips the root layout's `%s — Kevin Meneses` title
@@ -86,9 +87,16 @@ export async function generateMetadata({
       description,
       publishedTime: articleDate(article),
       modifiedTime: article.publishedAt,
-      images: article.coverImage
-        ? [strapiImageUrl(article.coverImage.url)]
-        : undefined,
+      images: cover,
+    },
+    // The [locale] layout sets twitter:image to the profile photo; without
+    // this override X shows that photo (and the site title) on every
+    // article link instead of the article's cover.
+    twitter: {
+      card: "summary_large_image",
+      title: article.title,
+      description,
+      ...(cover && { images: cover }),
     },
   };
 }
