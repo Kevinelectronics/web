@@ -21,6 +21,7 @@ import { buildMetaDescription, extractFaqs, jsonLdHtml } from "@/lib/seo";
 import { siteUrl, socials } from "@/content/site";
 import MarkdownParagraph from "@/components/MarkdownParagraph";
 import MarkdownLink from "@/components/MarkdownLink";
+import MarkdownImage from "@/components/MarkdownImage";
 
 /**
  * hreflang map for an article: this locale plus every published translation
@@ -273,6 +274,12 @@ export default async function ArticlePage({
               src={strapiImageUrl(article.coverImage.url)}
               alt={article.coverImage.alternativeText ?? article.title}
               fill
+              // The cover is the page's LCP element: load it first. Without
+              // this it was lazy-loaded behind the body images React preloads,
+              // and mobile LCP sat at 4-6 s. The column is max-w-2xl (672px).
+              preload
+              fetchPriority="high"
+              sizes="(max-width: 720px) 100vw, 672px"
               className="object-cover"
             />
           </div>
@@ -280,7 +287,7 @@ export default async function ArticlePage({
 
         <OutboundLinkParams>
           <div className="prose mt-10 max-w-none prose-headings:font-display prose-headings:tracking-tight prose-a:no-underline hover:prose-a:underline">
-            <ReactMarkdown remarkPlugins={[remarkGfm]} components={{ p: MarkdownParagraph, a: MarkdownLink }}>
+            <ReactMarkdown remarkPlugins={[remarkGfm]} components={{ p: MarkdownParagraph, a: MarkdownLink, img: MarkdownImage }}>
               {article.content}
             </ReactMarkdown>
           </div>
