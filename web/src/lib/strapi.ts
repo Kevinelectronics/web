@@ -1,6 +1,6 @@
 import { cache } from "react";
 import { strapiUrl } from "@/content/site";
-import { clusterForSlug, pillarSlug } from "@/content/internalLinks";
+import { FEATURED, clusterForSlug, pillarSlug } from "@/content/internalLinks";
 import type { Locale } from "@/i18n/routing";
 
 export type StrapiImage = {
@@ -122,22 +122,22 @@ export async function getArticles(
   }
 }
 
+/**
+ * The featured articles of a locale, in the order of FEATURED
+ * (src/content/internalLinks.ts, most viewed first). Read from the cached
+ * list, so it costs no extra CMS request.
+ */
 export async function getFeaturedArticles(
   locale: string,
   limit = 3,
   tagSlug?: string,
 ): Promise<ArticleSummary[]> {
-  try {
-    const tagFilter = tagSlug
-      ? `&filters[tags][slug][$eq]=${encodeURIComponent(tagSlug)}`
-      : "";
-    const json = await strapiFetch<StrapiListResponse<ArticleSummary>>(
-      `/articles?locale=${encodeURIComponent(locale)}&filters[featured][$eq]=true&sort[0]=firstPublishedAt:desc&sort[1]=publishedAt:desc&${LIST_FIELDS}&status=published&pagination[limit]=${limit}${tagFilter}`,
-    );
-    return json.data;
-  } catch {
-    return [];
-  }
+  const articles = await getArticles(locale, tagSlug);
+  return (FEATURED[locale as Locale] ?? [])
+    .map((slug) => articles.find((article) => article.slug === slug))
+    .filter((article) => article !== undefined)
+    .slice(0, limit)
+    .map((article) => ({ ...article, featured: true }));
 }
 
 // Featured articles (max 5) first, then the rest — used on the articles
@@ -154,7 +154,12 @@ export async function getArticlesFeaturedFirst(
     getArticles(locale, tagSlug),
   ]);
   const featuredIds = new Set(featured.map((a) => a.id));
-  return [...featured, ...all.filter((a) => !featuredIds.has(a.id))];
+  // Strapi's own "featured" checkbox is no longer used: clear it so old
+  // ticks don't keep showing the badge.
+  return [
+    ...featured,
+    ...all.filter((a) => !featuredIds.has(a.id)).map((a) => ({ ...a, featured: false })),
+  ];
 }
 
 // No try/catch on purpose: "not found" (empty result) and "CMS unreachable"

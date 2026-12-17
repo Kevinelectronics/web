@@ -303,3 +303,32 @@ export function pillarSlugs(locale: Locale): string[] {
     (slug): slug is string => Boolean(slug),
   );
 }
+
+/**
+ * "Featured" articles: the ★ badge and the top of /articles (up to 5), and
+ * the first 3 are the cards on the home and service pages. Picked by page
+ * views in GA4 (all channels, 2026-09-17 to 2026-12-16), per locale, most
+ * viewed first, self-canonical pages only (an English Medium import would
+ * send that prominence to Medium).
+ *
+ * This replaces the "featured" checkbox in Strapi: ticking it there would
+ * mean republishing the article, which resets publishedAt and shows an
+ * "Updated" date on a page that didn't change. Refresh the list from GA4
+ * (OpenSEO get_google_analytics_page_performance) every month or two.
+ */
+export const FEATURED: Record<Locale, string[]> = {
+  en: [
+    "best-geospatial-api", // 126 views
+    "best-ai-agent-sandboxes-2026", // 116
+    "best-proxies-for-web-scraping", // 92
+    "backtesting-python-7-trading-strategies-buy-and-hold", // 90
+    "best-github-repos-ai-agents", // 72
+  ],
+  es: [
+    "5-skills-de-claude-code-para-trading-algoritmico", // 146 views
+    "bot-de-trading-con-ia-usando-claude-y-eodhd", // 28
+    "5-apis-de-automatizacion-de-navegador-para-agentes-de-ia", // 27
+    "7-mejores-apis-de-whatsapp-para-desarrolladores-2026", // 25
+    "funciones-claude-automatizar-analisis-bolsa", // 20
+  ],
+};
