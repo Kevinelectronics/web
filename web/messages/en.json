@@ -2278,6 +2278,8 @@
     "allTags": "All",
     "featured": "Featured",
     "related": "Related articles",
+    "startHere": "Start here: the main guide on this topic",
+    "guidesTitle": "Featured guides",
     "pagePrev": "Newer articles",
     "pageNext": "Older articles",
     "pageOf": "Page {page} of {total}",

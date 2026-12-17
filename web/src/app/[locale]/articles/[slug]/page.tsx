@@ -23,6 +23,7 @@ import MarkdownParagraph from "@/components/MarkdownParagraph";
 import MarkdownLink from "@/components/MarkdownLink";
 import MarkdownImage from "@/components/MarkdownImage";
 import ArticleServiceBox from "@/components/ArticleServiceBox";
+import { remarkAutoLink } from "@/lib/autoLink";
 
 /**
  * hreflang map for an article: this locale plus every published translation
@@ -131,7 +132,7 @@ export default async function ArticlePage({
     notFound();
   }
 
-  const relatedArticles = await getRelatedArticles(locale, article.tags, article.id);
+  const { pillar, related: relatedArticles } = await getRelatedArticles(locale as Locale, article);
   const description = buildMetaDescription(article.excerpt, article.content);
   const faqs = extractFaqs(article.content);
 
@@ -288,7 +289,9 @@ export default async function ArticlePage({
 
         <OutboundLinkParams>
           <div className="prose mt-10 max-w-none prose-headings:font-display prose-headings:tracking-tight prose-a:no-underline hover:prose-a:underline">
-            <ReactMarkdown remarkPlugins={[remarkGfm]} components={{ p: MarkdownParagraph, a: MarkdownLink, img: MarkdownImage }}>
+            <ReactMarkdown
+              remarkPlugins={[remarkGfm, [remarkAutoLink, { locale: locale as Locale, slug: article.slug }]]}
+              components={{ p: MarkdownParagraph, a: MarkdownLink, img: MarkdownImage }}>
               {article.content}
             </ReactMarkdown>
           </div>
@@ -296,23 +299,41 @@ export default async function ArticlePage({
 
         <ArticleServiceBox title={article.title} locale={locale as Locale} />
 
-        {relatedArticles.length > 0 && (
+        {(pillar || relatedArticles.length > 0) && (
           <div className="mt-16 border-t border-line pt-10">
-            <h2 className="font-display text-xl font-medium tracking-tight text-ink">
-              {t("related")}
-            </h2>
-            <ul className="mt-6 space-y-4">
-              {relatedArticles.map((related) => (
-                <li key={related.id}>
-                  <Link
-                    href={`/articles/${related.slug}`}
-                    className="text-accent hover:underline"
-                  >
-                    {related.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            {pillar && (
+              <Link
+                href={`/articles/${pillar.slug}`}
+                data-internal-link="start-here"
+                className="group block rounded-2xl border border-line bg-paper p-6 transition-colors hover:border-accent"
+              >
+                <p className="text-sm font-medium uppercase tracking-wide text-accent">{t("startHere")}</p>
+                <p className="mt-2 font-display text-lg font-medium tracking-tight text-ink group-hover:text-accent">
+                  {pillar.title}
+                </p>
+                {pillar.excerpt && <p className="mt-2 line-clamp-2 text-sm text-ink-soft">{pillar.excerpt}</p>}
+              </Link>
+            )}
+            {relatedArticles.length > 0 && (
+              <>
+                <h2 className={`${pillar ? "mt-10" : ""} font-display text-xl font-medium tracking-tight text-ink`}>
+                  {t("related")}
+                </h2>
+                <ul className="mt-6 space-y-4">
+                  {relatedArticles.map((related) => (
+                    <li key={related.id}>
+                      <Link
+                        href={`/articles/${related.slug}`}
+                        data-internal-link="related"
+                        className="text-accent hover:underline"
+                      >
+                        {related.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </div>
         )}
       </Container>

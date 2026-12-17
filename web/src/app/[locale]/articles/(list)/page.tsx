@@ -5,6 +5,8 @@ import Container from "@/components/Container";
 import ArticleCard from "@/components/ArticleCard";
 import { Link } from "@/i18n/navigation";
 import { getArticlesFeaturedFirst, getTags } from "@/lib/strapi";
+import { pillarSlugs } from "@/content/internalLinks";
+import type { Locale } from "@/i18n/routing";
 
 /**
  * Cards per page. Rendering all ~95 at once made the list the heaviest page
@@ -111,6 +113,16 @@ export default async function ArticlesPage({
   const totalPages = Math.max(1, Math.ceil(articles.length / PAGE_SIZE));
   if (page === null || page > totalPages) notFound();
   const pageArticles = articles.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  // Hub of priority articles (src/content/internalLinks.ts). /articles is
+  // linked from every page, so this is the strongest internal link the site
+  // can give them. Only on the unfiltered first page, the one that's indexed
+  // with hreflang.
+  const guides =
+    page === 1 && !activeTag
+      ? pillarSlugs(locale as Locale)
+          .map((slug) => articles.find((a) => a.slug === slug))
+          .filter((a) => a !== undefined)
+      : [];
 
   return (
     <section className="py-16 sm:py-24">
@@ -148,6 +160,25 @@ export default async function ArticlesPage({
               </Link>
             ))}
           </div>
+        )}
+
+        {guides.length > 0 && (
+          <nav aria-label={t("guidesTitle")} className="mt-10 rounded-2xl border border-line bg-paper p-6">
+            <h2 className="text-sm font-medium uppercase tracking-wide text-accent">{t("guidesTitle")}</h2>
+            <ul className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+              {guides.map((guide) => (
+                <li key={guide.id}>
+                  <Link
+                    href={`/articles/${guide.slug}`}
+                    data-internal-link="hub"
+                    className="text-ink hover:text-accent hover:underline"
+                  >
+                    {guide.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         )}
 
         <div className="mt-10">

@@ -1,5 +1,7 @@
 import { cache } from "react";
 import { strapiUrl } from "@/content/site";
+import { clusterForSlug, pillarSlug } from "@/content/internalLinks";
+import type { Locale } from "@/i18n/routing";
 
 export type StrapiImage = {
   url: string;
@@ -251,41 +253,40 @@ export async function findArticleElsewhere(
   return null;
 }
 
-// Other published articles for the "related articles" internal-linking
-// module on article detail pages. Tries every one of the article's tags
-// (not just the first) to widen the shared-topic pool, then — since a
-// locale can have thin or inconsistent tagging, especially while ES
-// content is still being built out — fills any remaining slots with the
-// most recent other articles so every page links to at least `limit`
-// others instead of sitting as an island until tag coverage catches up.
+// "Keep reading" block on article pages (internal linking strategy in
+// src/content/internalLinks.ts). One cached list fetch instead of one per
+// tag: the list already carries each article's tags.
+//
+// Order: the article's topic cluster's pillar (a priority article close to
+// page one) first, then other articles from the same cluster, then ones that
+// share tags, then the most recent, so no page is an island. Within each
+// group, self-canonical pages go first: an English Medium import points its
+// canonical at Medium, so a link to it helps readers but not this site.
 export async function getRelatedArticles(
-  locale: string,
-  tags: Tag[] | undefined,
-  excludeId: number,
-  limit = 3,
-): Promise<ArticleSummary[]> {
-  const byTag = new Map<number, ArticleSummary>();
-  for (const tag of tags ?? []) {
-    if (byTag.size >= limit) break;
-    const articles = await getArticles(locale, tag.slug);
-    for (const article of articles) {
-      if (article.id !== excludeId) byTag.set(article.id, article);
-    }
-  }
+  locale: Locale,
+  article: Pick<Article, "id" | "slug" | "tags">,
+  limit = 4,
+): Promise<{ pillar: ArticleSummary | null; related: ArticleSummary[] }> {
+  const all = (await getArticles(locale)).filter((a) => a.id !== article.id);
+  const cluster = clusterForSlug(article.slug);
+  const pillarTarget = cluster ? pillarSlug(cluster, locale) : undefined;
+  const pillar = all.find((a) => a.slug === pillarTarget) ?? null;
 
-  const related = [...byTag.values()].slice(0, limit);
+  const tagIds = new Set((article.tags ?? []).map((tag) => tag.id));
+  const score = (a: ArticleSummary) =>
+    (cluster && clusterForSlug(a.slug) === cluster ? 100 : 0) +
+    (a.tags ?? []).filter((tag) => tagIds.has(tag.id)).length * 10 +
+    (isSyndicatedCopy(a, locale) ? 0 : 5);
 
-  if (related.length < limit) {
-    const recent = await getArticles(locale);
-    for (const article of recent) {
-      if (related.length >= limit) break;
-      if (article.id === excludeId) continue;
-      if (related.some((a) => a.id === article.id)) continue;
-      related.push(article);
-    }
-  }
+  // Array.prototype.sort is stable, so ties keep the list's newest-first order.
+  const related = all
+    .filter((a) => a.id !== pillar?.id)
+    .map((a) => ({ a, s: score(a) }))
+    .sort((x, y) => y.s - x.s)
+    .slice(0, pillar ? limit - 1 : limit)
+    .map(({ a }) => a);
 
-  return related;
+  return { pillar, related };
 }
 
 // Tags aren't locale-specific (a topic like "Langchain" is reused across

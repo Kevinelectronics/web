@@ -76,6 +76,17 @@ export default function ClickTracking() {
         return;
       }
 
+      // Internal links to priority articles (src/content/internalLinks.ts):
+      // in-body auto links, the "start here" box and the /articles hub.
+      if (anchor.dataset.internalLink) {
+        trackEvent("internal_link_click", {
+          placement: anchor.dataset.internalLink,
+          link_text: text,
+          link_target: href,
+        });
+        return;
+      }
+
       const network = PROFILES.get(normalize(href));
       if (network) {
         trackEvent("social_click", { social_network: network });
