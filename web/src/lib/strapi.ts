@@ -46,11 +46,37 @@ type StrapiListResponse<T> = {
 // SSR response for that long. Bail out well before that and let the callers'
 // existing try/catch fall back to an empty state instead of hanging.
 //
-// Cached for a day and tagged so the CMS can purge it on publish (Strapi
-// calls /api/revalidate, see cms/src/index.ts). A short revalidate meant
-// any bot visit re-queried Strapi, which kept the Neon database from ever
-// scaling to zero and ate the free compute-hour quota.
+// Every CMS response is cached and tagged, and the CMS purges by tag when it
+// publishes (Strapi calls /api/revalidate, see cms/src/index.ts):
+//
+// - STRAPI_CACHE_TAG ("strapi") is on everything: the full purge, used for
+//   tag renames, deletions and anything the CMS can't pin to one article.
+// - LIST_TAG: the article lists behind /articles, the home and landing
+//   "featured" blocks, the sitemap and llms.txt. Purged on every publish.
+// - slug:<slug> / doc:<documentId>: one article. Purged when that article is
+//   (re)published, so only its own pages re-render.
+// - The "Keep reading" block on article pages reads its own copy of the list
+//   (RELATED_TAG, see getRelatedArticles), which publishing does NOT purge.
+//
+// Until 2026-12-22 every publish purged "strapi" as a whole. Each of the
+// ~220 article pages then re-rendered (~0.5 s of CPU each) on its next bot
+// visit; with several publishes a day that used up Vercel Hobby's 4 h of
+// Fluid Active CPU and Vercel paused the whole team. Keep publishes targeted.
 export const STRAPI_CACHE_TAG = "strapi";
+export const LIST_TAG = "strapi-list";
+const RELATED_TAG = "strapi-related";
+
+/** Cache tag of one article slug (any locale). */
+export const slugTag = (slug: string) => `strapi-slug:${slug}`;
+/** Cache tag of one Strapi document (all its locales). */
+export const docTag = (documentId: string) => `strapi-doc:${documentId}`;
+
+const DAY = 86400;
+// Purges keep content fresh, so time-based expiry is only a safety net.
+const ARTICLE_TTL = 30 * DAY;
+const LIST_TTL = 30 * DAY;
+// Related links only go stale when another article changes title or slug.
+const RELATED_TTL = 7 * DAY;
 
 class StrapiNotFoundError extends Error {
   constructor(path: string) {
@@ -58,9 +84,12 @@ class StrapiNotFoundError extends Error {
   }
 }
 
-async function strapiFetch<T>(path: string): Promise<T> {
+async function strapiFetch<T>(
+  path: string,
+  { tags, revalidate }: { tags: string[]; revalidate: number },
+): Promise<T> {
   const res = await fetch(`${strapiUrl}/api${path}`, {
-    next: { revalidate: 86400, tags: [STRAPI_CACHE_TAG] },
+    next: { revalidate, tags: [STRAPI_CACHE_TAG, ...tags] },
     signal: AbortSignal.timeout(8000),
   });
 
@@ -102,20 +131,23 @@ export function strapiImageUrl(url: string): string {
   return `${strapiUrl}${url}`;
 }
 
+function articleListPath(locale: string, tagSlug?: string): string {
+  const tagFilter = tagSlug ? `&filters[tags][slug][$eq]=${encodeURIComponent(tagSlug)}` : "";
+  // Strapi defaults to 25 results per page — without an explicit limit,
+  // any locale with more than 25 published articles silently loses the
+  // rest from the listing page and the sitemap.
+  return `/articles?locale=${encodeURIComponent(locale)}&sort[0]=firstPublishedAt:desc&sort[1]=publishedAt:desc&${LIST_FIELDS}&status=published&pagination[limit]=200${tagFilter}`;
+}
+
 export async function getArticles(
   locale: string,
   tagSlug?: string,
 ): Promise<ArticleSummary[]> {
   try {
-    const tagFilter = tagSlug
-      ? `&filters[tags][slug][$eq]=${encodeURIComponent(tagSlug)}`
-      : "";
-    // Strapi defaults to 25 results per page — without an explicit limit,
-    // any locale with more than 25 published articles silently loses the
-    // rest from the listing page and the sitemap.
-    const json = await strapiFetch<StrapiListResponse<ArticleSummary>>(
-      `/articles?locale=${encodeURIComponent(locale)}&sort[0]=firstPublishedAt:desc&sort[1]=publishedAt:desc&${LIST_FIELDS}&status=published&pagination[limit]=200${tagFilter}`,
-    );
+    const json = await strapiFetch<StrapiListResponse<ArticleSummary>>(articleListPath(locale, tagSlug), {
+      tags: [LIST_TAG],
+      revalidate: LIST_TTL,
+    });
     return json.data;
   } catch {
     return [];
@@ -177,6 +209,7 @@ export const getArticleBySlug = cache(async function getArticleBySlug(
 ): Promise<Article | null> {
   const json = await strapiFetch<StrapiListResponse<Article>>(
     `/articles?locale=${encodeURIComponent(locale)}&filters[slug][$eq]=${encodeURIComponent(slug)}&${POPULATE_SLIM}&status=published`,
+    { tags: [slugTag(slug)], revalidate: ARTICLE_TTL },
   );
   return json.data[0] ?? null;
 });
@@ -193,6 +226,7 @@ export async function getArticleTranslation(
   try {
     const json = await strapiFetch<{ data: { slug: string; sourceUrl?: string | null } | null }>(
       `/articles/${encodeURIComponent(documentId)}?locale=${encodeURIComponent(locale)}&fields[0]=slug&fields[1]=sourceUrl&status=published`,
+      { tags: [docTag(documentId)], revalidate: ARTICLE_TTL },
     );
     return json.data ?? null;
   } catch (error) {
@@ -258,6 +292,26 @@ export async function findArticleElsewhere(
   return null;
 }
 
+// The same list as getArticles(locale), cached separately under RELATED_TAG.
+// The data cache keys on the URL, so `pagination[withCount]=false` (a no-op:
+// nothing here reads the total) keeps this entry apart from LIST_TAG's.
+// Publishing purges the lists but not this copy: otherwise every article page
+// would re-render after every publish, just to maybe show the new article in
+// its "Keep reading" block. A new article joins those blocks within
+// RELATED_TTL; unpublish/delete do a full purge, so no page keeps linking to
+// an article that's gone.
+async function getRelatedCandidates(locale: string): Promise<ArticleSummary[]> {
+  try {
+    const json = await strapiFetch<StrapiListResponse<ArticleSummary>>(
+      `${articleListPath(locale)}&pagination[withCount]=false`,
+      { tags: [RELATED_TAG], revalidate: RELATED_TTL },
+    );
+    return json.data;
+  } catch {
+    return [];
+  }
+}
+
 // "Keep reading" block on article pages (internal linking strategy in
 // src/content/internalLinks.ts). One cached list fetch instead of one per
 // tag: the list already carries each article's tags.
@@ -272,7 +326,7 @@ export async function getRelatedArticles(
   article: Pick<Article, "id" | "slug" | "tags">,
   limit = 4,
 ): Promise<{ pillar: ArticleSummary | null; related: ArticleSummary[] }> {
-  const all = (await getArticles(locale)).filter((a) => a.id !== article.id);
+  const all = (await getRelatedCandidates(locale)).filter((a) => a.id !== article.id);
   const cluster = clusterForSlug(article.slug);
   const pillarTarget = cluster ? pillarSlug(cluster, locale) : undefined;
   const pillar = all.find((a) => a.slug === pillarTarget) ?? null;
@@ -301,6 +355,7 @@ export async function getTags(locale: string): Promise<Tag[]> {
   try {
     const json = await strapiFetch<StrapiListResponse<Tag>>(
       `/tags?sort=name:asc&filters[articles][locale][$eq]=${locale}&filters[articles][publishedAt][$notNull]=true`,
+      { tags: [LIST_TAG], revalidate: LIST_TTL },
     );
     return json.data;
   } catch {

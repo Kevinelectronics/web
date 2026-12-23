@@ -72,6 +72,20 @@ local secrets and are gitignored.
   `REVALIDATE_SECRET` env var in **both** Vercel and Render — if new posts
   stop showing up for a day, check that first. Don't lower the revalidate
   back to seconds.
+- **Publishing purges one article, not the whole site** (2026-12-22). Vercel
+  paused the whole team (Hobby, 101% of 4 h Fluid Active CPU) because every
+  publish purged the `strapi` tag and all ~220 article pages re-rendered
+  (~0.5 s CPU each) on their next bot visit. Now the CMS sends
+  `{ documentIds, slugs }` and `/api/revalidate` purges only `strapi-slug:*`,
+  `strapi-doc:*` and `strapi-list` (lists, home, landings, sitemap,
+  llms.txt). Article pages read their "Keep reading" list from a separate
+  `strapi-related` cache (7 days) that publishing doesn't touch. Unpublish,
+  delete and tag changes still send `{ all: true }`. The team moved to Pro the
+  same day, with a $10 spend alert (no auto-pause) and a usage-anomaly
+  monitor. `scripts/web-watch.py` (Windows task `kevinmeneses-web-watch`,
+  every 30 min) pings Telegram if the site is paused, caching breaks or a
+  scheduled article doesn't go out. Strapi `maxLimit` raised to 250: at 100,
+  English lists and the sitemap silently lost their 10 oldest articles.
 - **Never request `content` in list queries** (2026-12-10). Neon Free has a
   5 GB/month network transfer cap (hit 80% by 2026-12-09) and Vercel Hobby
   4 h of Fluid Active CPU (90%). Cause: `getArticles` returned every article

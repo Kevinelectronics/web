@@ -43,9 +43,9 @@ async function grantPublicArticleReadAccess(strapi: Core.Strapi) {
   }
 }
 
-// Only actions that change what the public site shows. Each purge drops the
-// site's whole CMS cache, so every page re-queries Strapi (and Neon) on its
-// next visit. Articles use draft & publish: saving a draft, the Medium import
+// Only actions that change what the public site shows. Each purge makes the
+// affected pages re-query Strapi (and Neon) and re-render on their next visit.
+// Articles use draft & publish: saving a draft, the Medium import
 // script and push-translation create/update drafts that nobody sees yet, so
 // they must not purge — the purge happens when the draft is published.
 // Tags have no draft state, but a brand-new tag isn't on any published
@@ -69,13 +69,30 @@ function changesPublicSite(context: { uid: string; action: string; params?: unkn
   );
 }
 
+const ARTICLE_UID = "api::article.article";
+
+/** Every slug (draft and published rows, all locales) of one article document. */
+async function articleSlugs(strapi: Core.Strapi, documentId: string): Promise<string[]> {
+  const rows = (await strapi.db
+    .query(ARTICLE_UID)
+    .findMany({ where: { documentId }, select: ["slug"] })) as { slug?: string | null }[];
+  return rows.map((row) => row.slug).filter((slug): slug is string => Boolean(slug));
+}
+
 /**
- * The site caches CMS responses for a day (so bot traffic doesn't keep the
- * Neon database awake). Whenever an article or tag changes, tell the site to
- * drop that cache so the change shows up on the next visit. Debounced
- * because one save in the admin fires several document actions (update +
- * publish, one per locale, ...). Skipped when REVALIDATE_SECRET is unset
- * (local dev).
+ * The site caches CMS responses for weeks (so bot traffic neither keeps the
+ * Neon database awake nor burns Vercel CPU). Whenever an article or tag
+ * changes, tell the site which cache entries to drop so the change shows up on
+ * the next visit. Debounced because one save in the admin fires several
+ * document actions (update + publish, one per locale, ...). Skipped when
+ * REVALIDATE_SECRET is unset (local dev).
+ *
+ * Targeted on purpose: a (re)published article sends its documentId and its
+ * slugs (before and after, so a renamed slug's old URL is refreshed too), and
+ * the site re-renders only that article plus the lists. Purging everything on
+ * each publish re-rendered all ~220 article pages and got Vercel to pause the
+ * site on 2026-12-22. Unpublish, delete and tag changes still purge
+ * everything ("all"), because other pages may link to what disappeared.
  */
 function registerSiteRevalidation(strapi: Core.Strapi) {
   const secret = process.env.REVALIDATE_SECRET;
@@ -83,16 +100,24 @@ function registerSiteRevalidation(strapi: Core.Strapi) {
 
   const url = `${process.env.SITE_URL ?? "https://kevinmeneses.com"}/api/revalidate`;
   let timer: NodeJS.Timeout | undefined;
+  let pending = { all: false, documentIds: new Set<string>(), slugs: new Set<string>() };
 
   const revalidateSite = () => {
     clearTimeout(timer);
     timer = setTimeout(async () => {
+      const batch = pending;
+      pending = { all: false, documentIds: new Set(), slugs: new Set() };
+      const body = batch.all
+        ? { all: true }
+        : { documentIds: [...batch.documentIds], slugs: [...batch.slugs] };
       try {
         const res = await fetch(url, {
           method: "POST",
-          headers: { "x-revalidate-secret": secret },
+          headers: { "x-revalidate-secret": secret, "content-type": "application/json" },
+          body: JSON.stringify(body),
         });
         if (!res.ok) strapi.log.warn(`Site revalidation failed: ${res.status}`);
+        else strapi.log.info(`Site revalidated: ${JSON.stringify(body)}`);
       } catch (error) {
         strapi.log.warn(`Site revalidation failed: ${error}`);
       }
@@ -100,10 +125,29 @@ function registerSiteRevalidation(strapi: Core.Strapi) {
   };
 
   strapi.documents.use(async (context, next) => {
+    if (!changesPublicSite(context)) return next();
+
+    const isArticle = context.uid === ARTICLE_UID;
+    const targeted = isArticle && ["publish", "update", "create"].includes(context.action);
+    const documentId = (context.params as { documentId?: string } | undefined)?.documentId;
+    // Slugs before the write: a republish can rename the slug, and the old
+    // URL's cached page must go too.
+    const before = targeted && documentId ? await articleSlugs(strapi, documentId).catch(() => []) : [];
+
     const result = await next();
-    if (changesPublicSite(context)) {
-      revalidateSite();
+
+    const resultId =
+      (result as { documentId?: string } | null)?.documentId ??
+      (result as { entries?: { documentId?: string }[] } | null)?.entries?.[0]?.documentId;
+    const id = documentId ?? resultId;
+    if (!targeted || !id) {
+      pending.all = true;
+    } else {
+      pending.documentIds.add(id);
+      const after = await articleSlugs(strapi, id).catch(() => []);
+      [...before, ...after].forEach((slug) => pending.slugs.add(slug));
     }
+    revalidateSite();
     return result;
   });
 }
