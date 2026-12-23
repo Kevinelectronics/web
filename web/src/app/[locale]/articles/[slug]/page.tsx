@@ -22,6 +22,7 @@ import { siteUrl, socials } from "@/content/site";
 import MarkdownParagraph from "@/components/MarkdownParagraph";
 import MarkdownLink from "@/components/MarkdownLink";
 import MarkdownImage from "@/components/MarkdownImage";
+import MarkdownTable from "@/components/MarkdownTable";
 import ArticleServiceBox from "@/components/ArticleServiceBox";
 import { remarkAutoLink } from "@/lib/autoLink";
 
@@ -291,7 +292,7 @@ export default async function ArticlePage({
           <div className="prose mt-10 max-w-none prose-headings:font-display prose-headings:tracking-tight prose-a:no-underline hover:prose-a:underline">
             <ReactMarkdown
               remarkPlugins={[remarkGfm, [remarkAutoLink, { locale: locale as Locale, slug: article.slug }]]}
-              components={{ p: MarkdownParagraph, a: MarkdownLink, img: MarkdownImage }}>
+              components={{ p: MarkdownParagraph, a: MarkdownLink, img: MarkdownImage, table: MarkdownTable }}>
               {article.content}
             </ReactMarkdown>
           </div>
