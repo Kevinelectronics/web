@@ -22,7 +22,7 @@
       "+12,500 YouTube subscribers",
       "+35,000 monthly reads",
       "+5,000 Medium followers",
-      "+$25,000 generated for a client through content"
+      "+$30,000 generated for a client through content"
     ],
     "orbit": ["SEO articles", "Code tutorials", "YouTube videos", "Documentation", "Use cases", "Comparisons"]
   },
@@ -32,7 +32,7 @@
       { "value": "+350", "label": "YouTube videos" },
       { "value": "+35k", "label": "Monthly readers" },
       { "value": "+700", "label": "Technical articles" },
-      { "value": "+$25,000", "label": "Revenue generated for a client" }
+      { "value": "+$30,000", "label": "Revenue generated for a client" }
     ]
   },
   "pitch": {
@@ -207,7 +207,7 @@
     "quote": "Kevin's content doesn't stay surface-level — he understands the API, tests the examples, and explains exactly why a developer should use EODHD APIs. His work helped us convert organic traffic better.",
     "name": "Nick",
     "role": "EODHD APIs",
-    "statValue": "+$25,000",
+    "statValue": "+$30,000",
     "statLabel": "in revenue generated through organic content"
   },
   "caseStudies": {
@@ -256,7 +256,7 @@
       },
       {
         "question": "What kind of companies do you work with?",
-        "answer": "B2B SaaS companies, APIs, AI platforms, fintech, and developer tools. I've worked with companies like EODHD APIs, ZenRows, ScrapingBee, Snowball Analytics, Financial Modeling Prep, and Unstract."
+        "answer": "B2B SaaS companies, APIs, AI platforms, fintech, and developer tools. I've worked with companies like EODHD APIs, Depot, Massive, Intrinio, ZenRows, ScrapingBee, Snowball Analytics, Financial Modeling Prep, and Unstract."
       },
       {
         "question": "How do you measure results?",
@@ -1268,7 +1268,7 @@
       "intro": "I write landing pages, product pages, and integration pages for technical SaaS companies. I test your product before writing a single line, so the copy talks about what your software actually does, not generic promises.",
       "stats": [
         {
-          "value": "+$25,000",
+          "value": "+$30,000",
           "label": "Revenue generated for a client"
         },
         {
@@ -1432,7 +1432,7 @@
           "label": "Videos published"
         },
         {
-          "value": "+$25,000",
+          "value": "+$30,000",
           "label": "Revenue generated for a client"
         }
       ],
@@ -1520,7 +1520,7 @@
           "label": "LinkedIn newsletter subscribers"
         },
         {
-          "value": "+$25,000",
+          "value": "+$30,000",
           "label": "Revenue generated for a client"
         }
       ],

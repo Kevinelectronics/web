@@ -41,6 +41,21 @@ export const companies: Company[] = [
     url: "https://eodhd.com",
   },
   {
+    name: "Depot",
+    logoUrl: "/logos/depot.png",
+    url: "https://depot.dev",
+  },
+  {
+    name: "Massive",
+    logoUrl: "/logos/massive.png",
+    url: "https://massive.com",
+  },
+  {
+    name: "Intrinio",
+    logoUrl: "/logos/intrinio.png",
+    url: "https://intrinio.com",
+  },
+  {
     name: "ZenRows",
     logoUrl: "/logos/zenrows-wordmark.png",
     url: "https://www.zenrows.com",

@@ -22,7 +22,7 @@
       "+12.500 suscriptores en YouTube",
       "+35.000 lecturas mensuales",
       "+5.000 seguidores en Medium",
-      "+25.000 € generados para un cliente mediante contenido"
+      "+30.000 € generados para un cliente mediante contenido"
     ],
     "orbit": ["Artículos SEO", "Tutoriales con código", "Vídeos YouTube", "Documentación", "Casos de uso", "Comparativas"]
   },
@@ -32,7 +32,7 @@
       { "value": "+350", "label": "Vídeos de YouTube" },
       { "value": "+35k", "label": "Lecturas mensuales" },
       { "value": "+700", "label": "Artículos técnicos" },
-      { "value": "+25.000 €", "label": "Facturación generada para un cliente" }
+      { "value": "+30.000 €", "label": "Facturación generada para un cliente" }
     ]
   },
   "pitch": {
@@ -207,7 +207,7 @@
     "quote": "El contenido de Kevin no se queda en la superficie: entiende la API, prueba los ejemplos y explica exactamente por qué un desarrollador debería usar EODHD APIs. Su trabajo nos ayudó a convertir mejor el tráfico orgánico.",
     "name": "Nick",
     "role": "EODHD APIs",
-    "statValue": "+25.000 €",
+    "statValue": "+30.000 €",
     "statLabel": "en facturación generada a través de contenido orgánico"
   },
   "caseStudies": {
@@ -256,7 +256,7 @@
       },
       {
         "question": "¿Con qué tipo de empresas trabajas?",
-        "answer": "Con empresas B2B SaaS, APIs, plataformas de IA, FinTech y herramientas para desarrolladores. He colaborado con empresas como EODHD APIs, ZenRows, ScrapingBee, Snowball Analytics, Financial Modeling Prep o Unstract."
+        "answer": "Con empresas B2B SaaS, APIs, plataformas de IA, FinTech y herramientas para desarrolladores. He colaborado con empresas como EODHD APIs, Depot, Massive, Intrinio, ZenRows, ScrapingBee, Snowball Analytics, Financial Modeling Prep o Unstract."
       },
       {
         "question": "¿Cómo se miden los resultados?",
@@ -1268,7 +1268,7 @@
       "intro": "Escribo landings, páginas de producto y de integraciones para empresas SaaS técnicas. Pruebo tu producto antes de escribir una línea, así el copy habla de lo que tu software hace de verdad, no de promesas genéricas.",
       "stats": [
         {
-          "value": "+25.000 €",
+          "value": "+30.000 €",
           "label": "Facturación generada para un cliente"
         },
         {
@@ -1432,7 +1432,7 @@
           "label": "Vídeos publicados"
         },
         {
-          "value": "+25.000 €",
+          "value": "+30.000 €",
           "label": "Facturación generada para un cliente"
         }
       ],
@@ -1520,7 +1520,7 @@
           "label": "Suscriptores a mi newsletter de LinkedIn"
         },
         {
-          "value": "+25.000 €",
+          "value": "+30.000 €",
           "label": "Facturación generada para un cliente"
         }
       ],
