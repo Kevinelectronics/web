@@ -4,6 +4,10 @@ import { siteUrl } from "@/content/site";
 import { getArticles, isSyndicatedCopy } from "@/lib/strapi";
 import { serviceIds, serviceSlugs } from "@/content/services";
 
+// Same as llms.txt: without it Vercel kept serving the sitemap built at the last
+// deploy, and publishing (tag purge) never refreshed it (seen 2026-12-26).
+export const revalidate = 86400;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [];
 
