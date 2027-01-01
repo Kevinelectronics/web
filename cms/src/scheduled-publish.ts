@@ -17,6 +17,10 @@ import type { Core } from "@strapi/strapi";
  * Any failure (database still waking up, publish error, a query that never
  * answers) is retried every RETRY_MS. Until 2026-12-26 it wasn't: one failure
  * at the due minute left the article unpublished until the next CMS write.
+ *
+ * Timers can fire a few ms before the due time. Such a run publishes nothing, so
+ * it must re-arm for that same article: until 2027-01-01 it skipped ahead to the
+ * next schedule and the article never went out.
  */
 const UID = "api::article.article";
 const MAX_TIMEOUT_MS = 2_147_000_000; // setTimeout limit (~24.8 days); re-arms after that
@@ -65,7 +69,9 @@ async function runDue(strapi: Core.Strapi) {
   try {
     const now = Date.now();
     const pending = await withTimeout(pendingSchedules(strapi));
+    const attempted = new Set<string>();
     for (const { documentId, at } of pending.filter((p) => p.at <= now)) {
+      attempted.add(documentId);
       try {
         await withTimeout(strapi.documents(UID).publish({ documentId, locale: "*" } as any));
         await withTimeout(
@@ -80,13 +86,16 @@ async function runDue(strapi: Core.Strapi) {
         strapi.log.error(`[scheduled-publish] failed to publish ${documentId}: ${error}`);
       }
     }
-    const next = (await withTimeout(pendingSchedules(strapi))).map((p) => p.at).filter((t) => t > Date.now()).sort((a, b) => a - b)[0];
+    const left = await withTimeout(pendingSchedules(strapi));
+    // Still pending after an attempt: wait RETRY_MS instead of looping every second.
+    if (left.some((p) => attempted.has(p.documentId))) failed = true;
+    const next = left.map((p) => p.at).sort((a, b) => a - b)[0]; // may already be due
     clearTimeout(timer);
     if (failed) {
       arm(strapi, RETRY_MS);
     } else if (next !== undefined) {
-      const delay = Math.min(next - Date.now(), MAX_TIMEOUT_MS);
-      arm(strapi, Math.max(delay, 1000));
+      const delay = Math.max(Math.min(next - Date.now(), MAX_TIMEOUT_MS), 1000);
+      arm(strapi, delay);
       strapi.log.info(`[scheduled-publish] next run at ${new Date(Date.now() + delay).toISOString()}`);
     }
   } catch (error) {
