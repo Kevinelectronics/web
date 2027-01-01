@@ -95,6 +95,7 @@ async function articleSlugs(strapi: Core.Strapi, documentId: string): Promise<st
  * everything ("all"), because other pages may link to what disappeared.
  */
 function registerSiteRevalidation(strapi: Core.Strapi) {
+  const MAX_PER_CALL = 50; // same limit as web/src/app/api/revalidate
   const secret = process.env.REVALIDATE_SECRET;
   if (!secret) return;
 
@@ -107,19 +108,29 @@ function registerSiteRevalidation(strapi: Core.Strapi) {
     timer = setTimeout(async () => {
       const batch = pending;
       pending = { all: false, documentIds: new Set(), slugs: new Set() };
-      const body = batch.all
-        ? { all: true }
-        : { documentIds: [...batch.documentIds], slugs: [...batch.slugs] };
-      try {
-        const res = await fetch(url, {
-          method: "POST",
-          headers: { "x-revalidate-secret": secret, "content-type": "application/json" },
-          body: JSON.stringify(body),
+      // The site rejects more than 50 ids or slugs per call, so a bulk edit
+      // (many publishes inside the debounce window) is sent in groups.
+      const ids = [...batch.documentIds];
+      const slugs = [...batch.slugs];
+      const bodies: object[] = batch.all ? [{ all: true }] : [];
+      for (let i = 0; !batch.all && i < Math.max(ids.length, slugs.length); i += MAX_PER_CALL) {
+        bodies.push({
+          documentIds: ids.slice(i, i + MAX_PER_CALL),
+          slugs: slugs.slice(i, i + MAX_PER_CALL),
         });
-        if (!res.ok) strapi.log.warn(`Site revalidation failed: ${res.status}`);
-        else strapi.log.info(`Site revalidated: ${JSON.stringify(body)}`);
-      } catch (error) {
-        strapi.log.warn(`Site revalidation failed: ${error}`);
+      }
+      for (const body of bodies) {
+        try {
+          const res = await fetch(url, {
+            method: "POST",
+            headers: { "x-revalidate-secret": secret, "content-type": "application/json" },
+            body: JSON.stringify(body),
+          });
+          if (!res.ok) strapi.log.warn(`Site revalidation failed: ${res.status}`);
+          else strapi.log.info(`Site revalidated: ${JSON.stringify(body)}`);
+        } catch (error) {
+          strapi.log.warn(`Site revalidation failed: ${error}`);
+        }
       }
     }, 2000);
   };
